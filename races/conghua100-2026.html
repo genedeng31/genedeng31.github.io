@@ -1,0 +1,1428 @@
+<!DOCTYPE html><html lang='zh-Hans'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026 从化一百 100K · 完赛计划</title><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><style>
+:root{--ink:#0f172a;--dim:#475569;--line:#cbd5e1;--accent:#1d4ed8;--night:#5b21b6;--bg:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:min(1600px,94vw);margin:0 auto;padding:24px 18px 50px}
+h1{font-size:clamp(24px,1.7vw,30px);margin:0 0 2px}
+h2{font-size:17px;margin:26px 0 8px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 10px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+.btn{display:inline-block;border:1px solid var(--ink);border-radius:8px;padding:5px 12px;font-size:13px;text-decoration:none;color:var(--ink);background:#fff;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff}
+.btn:active{transform:translateY(1px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.card .k{font-size:11.5px;color:var(--dim)}
+.card .v{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 14px}
+.summary-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.summary-title{font-size:12px;color:var(--dim);font-weight:600;margin-bottom:4px;letter-spacing:.02em}
+.summary-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;padding:4px 0;border-bottom:1px dashed #e2e8f0}
+.summary-row:last-child{border-bottom:none}
+.summary-row .v{font-weight:600;font-variant-numeric:tabular-nums}
+.summary-row input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.summary-row input[type=time]{width:108px}
+.summary-row input.num{width:54px}
+@media(max-width:860px){.summary{grid-template-columns:1fr}}
+.m-only{display:none}
+.mobile-only{display:none}
+.myplan{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:8px 0 14px;font-size:13px;color:var(--dim)}
+.myplan label{display:inline-flex;align-items:center;gap:6px}
+.myplan input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;text-align:right;font-variant-numeric:tabular-nums;background:#fff}
+.myplan input[type=time]{width:102px}
+.myplan input.num{width:50px}
+.myplan b{color:var(--ink);font-variant-numeric:tabular-nums}
+.myplan-actions{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.myplan-status{font-size:12px;color:var(--dim)}
+.btn.soft{background:#E0F2FE;border-color:#7DD3FC;color:#0369A1}
+#imgPreview{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.85);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+#imgPreview.show{display:flex}
+#imgPreview img{max-width:100%;max-height:78vh;border-radius:8px;background:#fff}
+#imgPreview .tip{color:#fff;font-size:13px;margin:10px 0}
+#imgPreview .btn{background:#fff;color:#0f172a}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim)}
+.controls input{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:clamp(12.5px,0.82vw,14px)}
+th,td{border-bottom:1px solid #e2e8f0;padding:5px 7px;text-align:left;vertical-align:middle}
+th{background:#1f4e79;color:#fff;font-weight:600;white-space:nowrap;font-size:clamp(11.5px,0.75vw,13px)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.night td{background:#f5f2fc}
+tr:hover td{background:#f1f5f9}
+input.stop,input.pace{width:54px;font:inherit;font-size:inherit;text-align:right;padding:2px 4px;border:1px solid var(--line);border-radius:5px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;border:1px solid currentColor}
+.tag.night{color:var(--night)}
+.tag.day{color:#047857}
+.note{font-size:12.5px;color:var(--dim);background:#fff;border-left:3px solid var(--accent);padding:8px 12px;margin:10px 0}
+svg.profile{width:100%;margin:0 auto;display:block;height:auto;background:#fff;border:none;border-radius:0}
+.viz{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin:10px 0;position:relative}
+.map-btns{position:absolute;top:10px;right:10px;z-index:1000;display:flex;gap:6px}
+.map-btns .btn{background:#fff;box-shadow:0 1px 6px rgba(15,23,42,.25)}
+#map{height:clamp(520px,42vh,680px);background:#eef2f7}
+.cp-map-label{background:transparent!important;border:none!important;box-shadow:none!important;padding:0 2px;font-size:11px;font-weight:800;color:#111827;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 2px #fff}
+.cp-map-label.leaflet-tooltip:before{display:none}
+.viz #chart{padding:2px 6px 0}
+footer{margin-top:28px;font-size:12px;color:var(--dim)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#e5e7eb;min-width:140px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px;padding-bottom:2px}
+.table-scroll table{min-width:960px}
+table.merged{font-size:clamp(12.5px,0.8vw,13.5px)}
+@media (max-width:640px){
+  main{padding:16px 10px 40px}
+  #map{height:300px}
+  .viz #chart{padding:0 2px}
+  .table-scroll{overflow:visible}
+  .table-scroll table{min-width:0}
+  table.merged{min-width:0}
+  table.merged thead{display:none}
+  table.merged, table.merged tbody, table.merged tr, table.merged td{display:block;width:100%}
+  table.merged tr{background:#fff;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:8px 10px}
+  table.merged td{border:none;padding:3px 0;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  table.merged td::before{content:attr(data-label);color:var(--dim);font-size:11.5px;font-weight:400;flex:0 0 auto}
+  table.merged td[data-label="CP"]{font-weight:700;font-size:14px}
+  table.merged td[data-label="路况"] .bar{min-width:0;flex:1;max-width:180px}
+  table.merged td[data-label="备注"]{display:block}
+  table.merged td[data-label="备注"]::before{display:block;margin-bottom:2px}
+  table.merged td.num{text-align:right}
+  .m-only{display:block}
+  body{background:#F1F5F9}
+  details.m-collapse{background:#F0FDFA;border:1px solid #CCFBF1;border-radius:12px;padding:10px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  details.m-pre{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:12px;padding:10px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  .page-actions{display:flex;justify-content:flex-end;margin:14px 0 6px}
+  .desktop-only{display:none}
+  .mobile-only{display:inline}
+  h1{font-size:20px;line-height:1.25}
+  .h1-suffix{display:none}
+  .m-status{position:sticky;top:6px;z-index:30;background:#E0F2FE;border:1px solid #7DD3FC;border-radius:12px;box-shadow:0 4px 14px rgba(3,105,161,.15);padding:9px 12px;margin:10px 0 10px;font-size:13px;line-height:1.55}
+  .m-status b{font-weight:700;font-variant-numeric:tabular-nums}
+  .m-status .row{display:block;line-height:1.55}
+  .m-status .stat-title{color:#0369A1;font-weight:800;letter-spacing:.04em}
+  .m-status .row.dim{color:var(--dim)}
+  .m-cps{display:flex;gap:6px;overflow-x:auto;padding:6px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .m-cps::-webkit-scrollbar{display:none}
+  .m-cp{border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:#fff;font-size:12.5px;white-space:nowrap;flex:0 0 auto}
+  .m-cp.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .m-next-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 0 10px;margin:4px 0 6px;scrollbar-width:none}
+  .m-next-cards::-webkit-scrollbar{display:none}
+  .m-next-card{flex:0 0 86%;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .m-next-card h3{margin:0 0 2px;font-size:16px}
+  .m-next-card .meta{font-size:12.5px;color:var(--dim);margin-bottom:6px}
+  .m-next-card .big{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:6px 0}
+  .m-next-card .big b{font-size:17px;font-variant-numeric:tabular-nums}
+  .m-next-card .cmt{font-size:12.5px;color:var(--ink);margin-top:6px;line-height:1.5}
+  .myplan{flex-wrap:wrap;gap:6px 12px;font-size:12px}
+  .myplan label{gap:4px}
+  .myplan input[type=time]{width:78px;font-size:12px;padding:1px 4px}
+  .myplan input.num{width:36px;font-size:12px;padding:1px 4px}
+  .m-plan-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 0 12px;scrollbar-width:none}
+  .m-plan-cards::-webkit-scrollbar{display:none}
+  .m-plan-card{flex:0 0 100%;scroll-snap-align:start;background:#F8FAFF;border:1px solid #DBEAFE;border-radius:12px;padding:12px;font-size:12.5px}
+  .m-plan-card .ph{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;margin-bottom:3px}
+  .m-plan-card .nums{color:var(--dim);margin-bottom:6px}
+  .m-plan-card .arr{font-size:12.5px;margin:4px 0}
+  .m-plan-card .cmt{margin:6px 0;line-height:1.5}
+  .m-plan-card .edit{display:flex;gap:12px;align-items:center;margin-top:8px;color:var(--dim)}
+  .m-plan-card input{width:54px;font:inherit;font-size:13px;text-align:right;border:1px solid var(--line);border-radius:6px;padding:2px 5px;font-variant-numeric:tabular-nums}
+  .table-scroll{display:none}
+  .plan-details{display:none}
+  .desk-save{display:none}
+}
+table.merged .bar{min-width:86px;height:10px}
+table.merged th{font-size:11.5px}
+.bar span{display:block;height:100%}
+.bar.wide{height:20px;border-radius:10px}
+.mini-legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11px;color:var(--dim);margin:4px 0 2px}
+.mini-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:0}
+details.m-collapse{border-bottom:1px solid var(--line);margin:8px 0}
+details.m-collapse>summary{cursor:pointer;font-size:17px;font-weight:600;padding:9px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.m-collapse>summary::-webkit-details-marker{display:none}
+details.m-collapse>summary::after{content:"展开";font-size:12px;color:var(--dim);font-weight:400;flex:0 0 auto}
+details.m-collapse[open]>summary::after{content:"收起"}
+details.m-pre{}
+details.m-pre>summary{font-size:14px;font-weight:600;color:var(--dim);padding:2px 0 8px}
+.pre-tabs{display:flex;gap:6px;margin:2px 0 9px}
+.pre-tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 13px;font-size:13px;color:var(--dim);cursor:pointer}
+.pre-tab.active{font-weight:700;color:var(--ink);background:#e8f0ff;border-color:#93c5fd}
+.pre-pane[hidden]{display:none}
+details.m-pre>summary::after{font-size:12px}
+svg.spark{display:block}
+svg.spark-wide{width:100%;height:auto}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin:8px 0}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.bar span.unk,.sw.unk{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 2px,transparent 2px 5px)}
+input[type=time]{width:120px}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  .no-print{display:none!important}
+  input.stop,input[type=time],input.numinput{border:none!important;background:transparent!important;text-align:right;width:auto!important;padding:0!important;font-weight:600}
+  table{font-size:10px}
+  table.merged{font-size:9px}
+  table.merged .bar{min-width:60px;height:8px}
+  tr{break-inside:avoid}
+  svg.profile{max-height:100mm}
+  #map{height:95mm}
+  .leaflet-control-zoom{display:none!important}
+}
+</style></head><body><main>
+<h1><span class="h1-main">2026 从化一百 100K</span><span class="h1-suffix"> · 完赛计划</span></h1>
+<p class="sub" style="margin:2px 0 0;text-align:right"><a href="index.html" style="color:var(--accent);text-decoration:none">← 赛事列表</a></p>
+<details class="m-collapse m-pre" id="preBox">
+<summary>赛事信息</summary>
+
+<div class="pre-tabs">
+  <button class="pre-tab active" type="button" data-tab="official">官方信息</button>
+  <button class="pre-tab" type="button" data-tab="mine">我的设置</button>
+</div>
+<div class="pre-pane" data-pane="official">
+<p class="sub">2026-11-28 07:00 起跑 ｜ 关门 11-29 11:00（28h） ｜ 100.5 km / ↑5606 m / ↓5640 m（高驰比赛记录）｜ 官方路书 99.5 km / ↑5937 m ｜ 日落 17:37 / 日出 06:47</p>
+</div>
+<div class="pre-pane" data-pane="mine" hidden>
+<div class="myplan">
+  <label>出发 <input id="start" type="time" step="60"></label>
+  <label>目标 <input id="targetH" class="num numinput" type="text" inputmode="numeric"> 时 <input id="targetM" class="num numinput" type="text" inputmode="numeric"> 分</label>
+  <span>预计冲线 <b id="c-finish">—</b></span>
+  <span>关门余量 <b id="c-buffer">—</b></span>
+  <span>移动／补给 <b><span id="c-move">—</span> ／ <span id="c-aid">—</span></b></span>
+</div>
+<div class="myplan-actions"><button class="btn" id="reset" type="button">返回上一设置</button><button class="btn soft" id="applyReal" type="button">套用实际比赛配速</button><button class="btn soft" id="savePlanImg" type="button">保存计划图片</button><span class="myplan-status"><span id="status"></span></span></div>
+</div>
+</details>
+<div class="m-status m-only" id="mStatus"></div>
+<div class="m-cps m-only" id="mCps"></div>
+<div class="m-plan-cards m-only" id="mPlanCards"></div>
+
+<details class="m-collapse">
+<summary>路线地图与高程剖面</summary>
+<div class="viz" id="vizBox">
+  <div id="map"></div>
+  <div class="map-btns">
+    <button class="btn" id="mapLocate" type="button">定位我</button>
+    <button class="btn" id="mapReset" type="button">全览</button>
+  </div>
+</div>
+<div class="viz" id="chartBox" style="padding:4px 6px 0">
+  <div id="chart"></div>
+</div>
+<div class="no-print" id="surfaceBox" style="margin:10px 0 4px"><div style="font-size:12.5px;color:var(--dim);margin-bottom:4px">全段路况比例（官方路书赛道解析）</div><div class="bar wide"><span class="" style="width:30.20%;background:#15803D;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)" title="山径 30.2%"></span><span class="" style="width:25.30%;background:#CA8A04;display:flex;align-items:center;justify-content:center;color:#1f2937;font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)" title="机耕路 25.3%"></span><span class="" style="width:17.40%;background:#1D4ED8;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)" title="公路 17.4%"></span><span class="" style="width:12.50%;background:#0891B2;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)" title="绿道 12.5%"></span><span class="" style="width:10.60%;background:#DC2626;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)" title="台阶 10.6%"></span><span class="" style="width:4.10%;background:#9CA3AF;display:flex;align-items:center;justify-content:center;color:#1f2937;font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)" title="步道 4.1%"></span></div><div class="legend"><span><span class="sw" style="background:#15803D"></span>山径 30.2%</span><span><span class="sw" style="background:#CA8A04"></span>机耕路 25.3%</span><span><span class="sw" style="background:#1D4ED8"></span>公路 17.4%</span><span><span class="sw" style="background:#0891B2"></span>绿道 12.5%</span><span><span class="sw" style="background:#DC2626"></span>台阶 10.6%</span><span><span class="sw" style="background:#9CA3AF"></span>步道 4.1%</span></div></div>
+<div class="note no-print">
+<span class="desktop-only">上下联动：鼠标在任一图移动，另一图显示同一位置（里程／时刻／海拔）。<br>
+地图缩放：按住 ⌘/Ctrl 滚轮，或先点一下地图再滚（鼠标移出后恢复页面滚动）。</span>
+<span class="mobile-only">双指缩放地图；单指上下滑可滚动页面，移动地图请用「定位我 / 全览」。</span>
+</div>
+</details>
+<details class="m-collapse plan-details">
+<summary>分段计划（时刻＋路况＋难度）</summary>
+
+<div class="table-scroll" id="planBox">
+<table class="merged">
+  <thead><tr>
+    <th>CP</th><th>地点</th><th class="num">累计 km</th><th class="num">分段 km</th>
+    <th class="num">D+／D−</th><th class="num">难度</th><th>路况</th><th>高程</th>
+    <th>备注</th><th class="num">到达</th><th class="num">耗时</th><th class="num">配速</th><th class="num">停留</th><th class="num">离开</th>
+  </tr></thead>
+  <tbody id="plan-rows"></tbody>
+</table>
+</div>
+<p class="sub">「停留」和「配速」都可直接改：改配速会改该段耗时与总时间；改「目标总用时」会按比例缩放所有配速。路况条按官方路书赛道解析。
+难度＝距离 + 爬升/100 m + 下降/150 m，再按路面难度加权；星等是相对本场比赛。</p>
+</details>
+<div class="toolbar no-print" style="margin-top:18px">
+  <button class="btn primary desk-save" id="saveImage" type="button">保存表格为图片</button>
+</div>
+<div id="imgPreview"><img id="imgPreviewSrc" alt="计划图片"><div class="tip">长按图片 → 保存到相册</div><div style="display:flex;gap:8px"><button class="btn" id="imgPreviewShare" type="button" hidden>分享 / 保存到相册</button><button class="btn" id="imgPreviewClose" type="button">关闭</button></div></div>
+<footer>资料：高驰比赛记录（100.5 km / 爬升 5606 m）+ 2026 官方路书（99.5 km / ↑5937 m）+ course.gpx。
+页面 2026-12-01 00:05 生成；仅作个人赛前准备参考。</footer>
+<script>window.RACE_DATA = {"id": "conghua100-2026", "name": "2026 从化一百 100K", "date": "2026-11-28", "startMin": 420, "cutoffHours": 28.0, "distanceKm": 100.52, "ascentM": 5606.0, "flatSpeed": 7.0, "sunriseMin": 407, "sunsetMin": 1057, "targetHours": 25.433, "realPaces": [12.0, 14.7, 11.6, 8.7, 18.2, 12.0, 14.7, 16.6, 23.4, 14.5, 11.2], "cps": [{"id": "CP1", "name": "五指山月牙湖北岸", "short": "五指山", "km": 12.43, "aid": 4.0, "cutoff": "2026-11-28T10:30:00+08:00", "note": "0–4.1 km 绿道；4.1 km 后山径约 3.1 km，与 50 km 组分流；之后陡上至山脊，穿竹林灌木，过老虎头大石后与 50 km 组合并；约 0.8 km 山径到景区台阶，最后 1.8 km 景区阶梯到月牙湖北岸。", "lat": 23.709151, "lon": 113.792106, "diff": 5, "dplus": 1048, "dminus": 274, "minEle": 77, "maxEle": 1086, "shares": {"山径": 52.0, "绿道": 33.3, "台阶": 14.6}, "surfaceRuns": [{"start_km": 0.0, "end_km": 4.1, "category": "绿道"}, {"start_km": 4.1, "end_km": 10.5, "category": "山径"}, {"start_km": 10.5, "end_km": 12.43, "category": "台阶"}], "ele": [77, 78, 79, 80, 80, 80, 81, 82, 82, 82, 83, 84, 84, 87, 86, 90, 94, 122, 142, 173, 213, 245, 284, 320, 369, 420, 448, 487, 514, 602, 736, 802, 893, 929, 1009, 1043, 1041, 1066, 1063, 1051, 1029, 1001, 996, 967, 900, 882, 861, 851], "features": "0–4.1 km 绿道；4.1 km 后山径约 3.1 km，与 50 km 组分流；之后陡上至山脊，穿竹林灌木，过老虎头大石后与 50 km 组合并；约 0.8 km 山径到景区台阶，最后 1.8 km 景区阶梯到月牙湖北岸。"}, {"id": "CP2", "name": "月牙湖", "short": "月牙湖", "km": 24.25, "aid": 5.0, "cutoff": "2026-11-28T14:00:00+08:00", "note": "五指山四峰连穿，基本台阶路；之后左侧进丛林下降约 2 km，山径原始湿滑、属技术段；穿河道、机耕路到景区公路；盘山公路下到青年山庄右转，再景区台阶约 2.5 km 上到月牙湖南岸。", "lat": 23.708287, "lon": 113.793917, "diff": 5, "dplus": 943, "dminus": 920, "minEle": 399, "maxEle": 1049, "shares": {"台阶": 44.4, "公路": 21.4, "山径": 17.1, "机耕路": 17.1}, "surfaceRuns": [{"start_km": 12.43, "end_km": 15.0, "category": "台阶"}, {"start_km": 15.0, "end_km": 17.0, "category": "山径"}, {"start_km": 17.0, "end_km": 19.0, "category": "机耕路"}, {"start_km": 19.0, "end_km": 21.5, "category": "公路"}, {"start_km": 21.5, "end_km": 24.0, "category": "台阶"}, {"start_km": 24.0, "end_km": 24.25, "category": "山径"}], "ele": [851, 896, 959, 1010, 1019, 992, 1008, 997, 929, 953, 976, 969, 988, 896, 812, 750, 699, 639, 546, 507, 482, 487, 502, 545, 572, 569, 538, 504, 483, 469, 461, 448, 443, 420, 405, 425, 447, 482, 529, 565, 632, 694, 755, 788, 815, 842, 853, 876], "features": "五指山四峰连穿，基本台阶路；之后左侧进丛林下降约 2 km，山径原始湿滑、属技术段；穿河道、机耕路到景区公路；盘山公路下到青年山庄右转，再景区台阶约 2.5 km 上到月牙湖南岸。"}, {"id": "CP3", "name": "瓦坑", "short": "瓦坑", "km": 31.42, "aid": 3.0, "cutoff": "2026-11-28T15:30:00+08:00", "note": "全程山径为主，十八连环坡上下穿梭，可跑性佳但部分湿滑；约 6 km 到中心村与 50 km 组分流（100 组往左、50 组往右），再沿村道约 1 km 到瓦坑。", "lat": 23.717303, "lon": 113.835806, "diff": 3, "dplus": 277, "dminus": 624, "minEle": 476, "maxEle": 915, "shares": {"山径": 84.5, "公路": 15.5}, "surfaceRuns": [{"start_km": 24.25, "end_km": 30.0, "category": "山径"}, {"start_km": 30.0, "end_km": 31.42, "category": "公路"}], "ele": [876, 849, 840, 838, 869, 902, 905, 893, 885, 873, 883, 875, 877, 914, 901, 907, 904, 899, 849, 837, 816, 794, 765, 745, 735, 694, 684, 678, 663, 653, 644, 646, 623, 588, 566, 561, 543, 519, 486, 477, 495, 498, 528, 546, 555, 538, 526, 526], "features": "全程山径为主，十八连环坡上下穿梭，可跑性佳但部分湿滑；约 6 km 到中心村与 50 km 组分流（100 组往左、50 组往右），再沿村道约 1 km 到瓦坑。"}, {"id": "CP4", "name": "下溪村", "short": "下溪村", "km": 37.89, "aid": 9.0, "cutoff": "2026-11-28T17:00:00+08:00", "note": "先 1.2 km 硬化公路，注意车辆靠右；之后徒步道穿过竹海、果园；约 2.5 km 到溪头村牌坊，左转联溪村道 500 m 后右转；再穿竹海果园、经红耀村，沿村道约 2 km，见小桥左转过桥到 CP4。强装检查点。", "lat": 23.728916, "lon": 113.86633, "diff": 1, "dplus": 92, "dminus": 280, "minEle": 337, "maxEle": 526, "shares": {"山径": 50.0, "公路": 50.0}, "surfaceRuns": [{"start_km": 31.42, "end_km": 32.3, "category": "公路"}, {"start_km": 32.3, "end_km": 34.8, "category": "山径"}, {"start_km": 34.8, "end_km": 35.3, "category": "公路"}, {"start_km": 35.3, "end_km": 36.0, "category": "山径"}, {"start_km": 36.0, "end_km": 37.5, "category": "公路"}, {"start_km": 37.5, "end_km": 37.89, "category": "山径"}], "ele": [526, 522, 512, 512, 504, 498, 490, 476, 481, 486, 468, 495, 498, 487, 479, 479, 466, 453, 443, 437, 440, 442, 437, 432, 429, 420, 432, 442, 433, 428, 426, 428, 440, 439, 414, 408, 399, 391, 387, 385, 380, 370, 355, 356, 358, 354, 341, 337], "features": "先 1.2 km 硬化公路，注意车辆靠右；之后徒步道穿过竹海、果园；约 2.5 km 到溪头村牌坊，左转联溪村道 500 m 后右转；再穿竹海果园、经红耀村，沿村道约 2 km，见小桥左转过桥到 CP4。强装检查点。"}, {"id": "CP5", "name": "溪头村双水驿站", "short": "溪头村", "km": 48.59, "aid": 38.0, "cutoff": "2026-11-28T20:30:00+08:00", "note": "入夜段；沿影古徒步径往古田，经丹枫廊桥后约 1 km 开始爬黄茶园；前段机耕路宽敞舒适；约 43.2 km 黄茶园半山腰水库边路变窄，只能一人通过，穿茂密竹林；近山顶岔路多易跑错；登顶后下坡为乱石头路，非常非常艰难；之后下山步道经溪头古村，再 500 m 到双水驿站。换装点。", "lat": 23.713306, "lon": 113.863493, "diff": 5, "dplus": 834, "dminus": 808, "minEle": 332, "maxEle": 1123, "shares": {"山径": 55.7, "机耕路": 39.6, "公路": 4.7}, "surfaceRuns": [{"start_km": 37.89, "end_km": 39.0, "category": "山径"}, {"start_km": 39.0, "end_km": 43.2, "category": "机耕路"}, {"start_km": 43.2, "end_km": 47.6, "category": "山径"}, {"start_km": 47.6, "end_km": 48.59, "category": "公路"}], "ele": [337, 337, 333, 336, 345, 346, 341, 343, 379, 417, 464, 507, 544, 561, 583, 590, 613, 621, 622, 626, 651, 674, 693, 738, 834, 906, 933, 982, 1019, 1074, 1105, 1107, 1033, 928, 839, 753, 671, 603, 565, 532, 516, 523, 472, 431, 383, 367, 364, 363], "features": "入夜段；沿影古徒步径往古田，经丹枫廊桥后约 1 km 开始爬黄茶园；前段机耕路宽敞舒适；约 43.2 km 黄茶园半山腰水库边路变窄，只能一人通过，穿茂密竹林；近山顶岔路多易跑错；登顶后下坡为乱石头路，非常非常艰难；之后下山步道经溪头古村，再 500 m 到双水驿站。换装点。"}, {"id": "CP6", "name": "尧社", "short": "尧社", "km": 60.21, "aid": 9.0, "cutoff": "2026-11-29T00:00:00+08:00", "note": "出站约 1 km 公路转入机耕路，直奔阿婆六，缓坡机耕路可跑；抵茶花谷雕像左转，继续往广州最高观星台；沿步道盘山而上，之后盘山公路宽阔但坡度陡；翻过观星台直下尧社。", "lat": 23.69298, "lon": 113.854517, "diff": 4, "dplus": 725, "dminus": 437, "minEle": 363, "maxEle": 916, "shares": {"机耕路": 52.2, "公路": 34.8, "步道": 13.0}, "surfaceRuns": [{"start_km": 48.59, "end_km": 49.1, "category": "公路"}, {"start_km": 49.1, "end_km": 53.0, "category": "机耕路"}, {"start_km": 53.0, "end_km": 54.5, "category": "步道"}, {"start_km": 54.5, "end_km": 57.5, "category": "公路"}, {"start_km": 57.5, "end_km": 60.21, "category": "机耕路"}], "ele": [363, 369, 383, 401, 409, 419, 422, 428, 430, 440, 448, 462, 468, 480, 500, 528, 552, 594, 572, 573, 603, 620, 612, 633, 641, 626, 620, 657, 686, 683, 668, 646, 625, 611, 615, 632, 678, 705, 761, 849, 910, 882, 841, 802, 759, 714, 670, 652], "features": "出站约 1 km 公路转入机耕路，直奔阿婆六，缓坡机耕路可跑；抵茶花谷雕像左转，继续往广州最高观星台；沿步道盘山而上，之后盘山公路宽阔但坡度陡；翻过观星台直下尧社。"}, {"id": "CP7", "name": "影村散围", "short": "影村", "km": 71.83, "aid": 0.0, "cutoff": "2026-11-29T03:00:00+08:00", "note": "出站 250 m 左转花场机耕路约 2.8 km；第二个大棚右转 30 m 入径，进入约 4.5 km 原生态山径，密林、竹海、溪谷，碎石多、技术段易崴脚；到白水带水库转机耕道，越水库大坝后约 3 km 到影村散围。", "lat": 23.685971, "lon": 113.794389, "diff": 4, "dplus": 343, "dminus": 816, "minEle": 177, "maxEle": 874, "shares": {"机耕路": 60.9, "山径": 39.1}, "surfaceRuns": [{"start_km": 60.21, "end_km": 62.4, "category": "机耕路"}, {"start_km": 62.4, "end_km": 66.9, "category": "山径"}, {"start_km": 66.9, "end_km": 71.1, "category": "机耕路"}, {"start_km": 71.1, "end_km": 71.83, "category": "绿道"}], "ele": [652, 654, 670, 680, 707, 715, 740, 724, 705, 710, 718, 733, 745, 773, 759, 734, 757, 754, 762, 770, 795, 834, 831, 730, 722, 710, 686, 653, 614, 587, 570, 549, 543, 536, 530, 507, 517, 513, 489, 464, 414, 375, 343, 303, 261, 217, 198, 177], "features": "出站 250 m 左转花场机耕路约 2.8 km；第二个大棚右转 30 m 入径，进入约 4.5 km 原生态山径，密林、竹海、溪谷，碎石多、技术段易崴脚；到白水带水库转机耕道，越水库大坝后约 3 km 到影村散围。"}, {"id": "CP8", "name": "天堂顶机耕路口", "short": "天堂顶", "km": 79.1, "aid": 0.0, "cutoff": "2026-11-29T05:00:00+08:00", "note": "出站 200 m 转绿道，71.8 km 处走村道，200 m 后左转绿道，150 m 左转过小桥；随后进入约 6 km 上坡机耕路，坑洼注意落脚，稳步向上到天堂顶机耕路口。", "lat": 23.672542, "lon": 113.812452, "diff": 2, "dplus": 556, "dminus": 28, "minEle": 150, "maxEle": 706, "shares": {"机耕路": 83.3, "绿道": 16.7}, "surfaceRuns": [{"start_km": 71.83, "end_km": 72.3, "category": "绿道"}, {"start_km": 72.3, "end_km": 78.3, "category": "机耕路"}, {"start_km": 78.3, "end_km": 79.1, "category": "步道"}], "ele": [177, 173, 171, 168, 169, 162, 158, 157, 151, 152, 158, 177, 195, 208, 216, 222, 241, 251, 264, 276, 290, 297, 310, 318, 328, 338, 343, 357, 372, 391, 410, 427, 432, 442, 467, 490, 510, 527, 549, 570, 588, 611, 628, 630, 650, 673, 694, 706], "features": "出站 200 m 转绿道，71.8 km 处走村道，200 m 后左转绿道，150 m 左转过小桥；随后进入约 6 km 上坡机耕路，坑洼注意落脚，稳步向上到天堂顶机耕路口。"}, {"id": "CP9", "name": "石门公园桃花源", "short": "石门", "km": 87.29, "aid": 8.0, "cutoff": "2026-11-29T08:00:00+08:00", "note": "登天堂顶最高峰猴子岭，沿步道一路向上；之后下坡台阶为主；80.9 km 右转、81.68 km 左转，约 3.5 km 魔鬼阶梯下坡，部分台阶窄陡；之后盘山公路与台阶穿插下降，过小桥沿公园内部路到桃花源。", "lat": 23.644991, "lon": 113.780224, "diff": 4, "dplus": 610, "dminus": 1028, "minEle": 287, "maxEle": 1200, "shares": {"台阶": 43.2, "步道": 32.1, "公路": 24.7}, "surfaceRuns": [{"start_km": 79.1, "end_km": 80.9, "category": "步道"}, {"start_km": 80.9, "end_km": 84.4, "category": "台阶"}, {"start_km": 84.4, "end_km": 87.29, "category": "公路"}], "ele": [706, 726, 746, 767, 808, 855, 923, 1007, 1093, 1132, 1149, 1136, 1164, 1152, 1184, 1162, 1148, 1075, 1021, 1014, 1003, 972, 930, 866, 833, 791, 767, 735, 707, 678, 640, 580, 554, 534, 523, 514, 507, 498, 483, 473, 463, 442, 377, 336, 295, 297, 291, 287], "features": "登天堂顶最高峰猴子岭，沿步道一路向上；之后下坡台阶为主；80.9 km 右转、81.68 km 左转，约 3.5 km 魔鬼阶梯下坡，部分台阶窄陡；之后盘山公路与台阶穿插下降，过小桥沿公园内部路到桃花源。"}, {"id": "CP10", "name": "高山漂流停车场", "short": "漂流场", "km": 93.35, "aid": 3.0, "cutoff": "2026-11-29T09:30:00+08:00", "note": "石门公园桃花源出站后以景区道路为主，约 1.2 km 后穿栈道桥底、跨过河道；进入山径约 2 km，绿树成荫；出山径进入盘山公路，一路下坡到漂流谷，部分弯道坡度陡。", "lat": 23.678474, "lon": 113.772749, "diff": 1, "dplus": 185, "dminus": 356, "minEle": 116, "maxEle": 431, "shares": {"公路": 66.7, "山径": 33.3}, "surfaceRuns": [{"start_km": 87.29, "end_km": 87.6, "category": "公路"}, {"start_km": 87.6, "end_km": 89.6, "category": "山径"}, {"start_km": 89.6, "end_km": 92.4, "category": "公路"}, {"start_km": 92.4, "end_km": 93.35, "category": "绿道"}], "ele": [287, 279, 276, 281, 276, 272, 268, 266, 263, 264, 262, 257, 289, 299, 311, 323, 335, 339, 339, 359, 367, 376, 390, 400, 407, 430, 427, 422, 415, 404, 393, 392, 376, 365, 345, 323, 307, 283, 256, 237, 222, 207, 190, 177, 157, 140, 132, 116], "features": "石门公园桃花源出站后以景区道路为主，约 1.2 km 后穿栈道桥底、跨过河道；进入山径约 2 km，绿树成荫；出山径进入盘山公路，一路下坡到漂流谷，部分弯道坡度陡。"}, {"id": "FINISH", "name": "生态设计小镇（终点）", "short": "终点", "km": 100.52, "aid": 0.0, "cutoff": "2026-11-29T11:00:00+08:00", "note": "出站后走绿道，进绿道口注意台阶；最后一段以绿道为主，几乎无爬升，可慢跑；过桥后 2.5 km 到终点。", "lat": 23.701312, "lon": 113.723579, "diff": 1, "dplus": 0, "dminus": 69, "minEle": 45, "maxEle": 116, "shares": {"绿道": 100.0}, "surfaceRuns": [{"start_km": 93.35, "end_km": 99.5, "category": "绿道"}], "ele": [116, 114, 113, 111, 109, 107, 107, 104, 102, 99, 97, 97, 93, 92, 90, 83, 81, 79, 77, 75, 74, 74, 72, 70, 70, 70, 71, 67, 66, 67, 65, 63, 61, 60, 59, 59, 58, 57, 54, 53, 52, 49, 48, 47, 46, 46, 45, 45], "features": "出站后走绿道，进绿道口注意台阶；最后一段以绿道为主，几乎无爬升，可慢跑；过桥后 2.5 km 到终点。"}], "segments": [{"lengthKm": 12.43, "baseHours": 4.990418, "dplus": 1048, "dminus": 274, "maxEle": 1086, "minEle": 77}, {"lengthKm": 11.82, "baseHours": 5.163534, "dplus": 943, "dminus": 920, "maxEle": 1049, "minEle": 399}, {"lengthKm": 7.17, "baseHours": 2.732576, "dplus": 277, "dminus": 624, "maxEle": 915, "minEle": 476}, {"lengthKm": 6.47, "baseHours": 2.042152, "dplus": 92, "dminus": 280, "maxEle": 526, "minEle": 337}, {"lengthKm": 10.71, "baseHours": 4.636841, "dplus": 834, "dminus": 808, "maxEle": 1123, "minEle": 332}, {"lengthKm": 11.62, "baseHours": 4.550881, "dplus": 725, "dminus": 437, "maxEle": 916, "minEle": 363}, {"lengthKm": 11.62, "baseHours": 4.166256, "dplus": 343, "dminus": 816, "maxEle": 874, "minEle": 177}, {"lengthKm": 7.27, "baseHours": 2.884758, "dplus": 556, "dminus": 28, "maxEle": 706, "minEle": 150}, {"lengthKm": 8.18, "baseHours": 3.557273, "dplus": 610, "dminus": 1028, "maxEle": 1200, "minEle": 287}, {"lengthKm": 6.06, "baseHours": 2.197114, "dplus": 185, "dminus": 356, "maxEle": 431, "minEle": 116}, {"lengthKm": 7.17, "baseHours": 2.056626, "dplus": 0, "dminus": 69, "maxEle": 116, "minEle": 45}], "profile": {"km": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5, 3.55, 3.6, 3.65, 3.7, 3.75, 3.8, 3.85, 3.9, 3.95, 4.0, 4.05, 4.1, 4.15, 4.2, 4.25, 4.3, 4.35, 4.4, 4.45, 4.5, 4.55, 4.6, 4.65, 4.7, 4.75, 4.8, 4.85, 4.9, 4.95, 5.0, 5.05, 5.1, 5.15, 5.2, 5.25, 5.3, 5.35, 5.4, 5.45, 5.5, 5.55, 5.6, 5.65, 5.7, 5.75, 5.8, 5.85, 5.9, 5.95, 6.0, 6.05, 6.1, 6.15, 6.2, 6.25, 6.3, 6.35, 6.4, 6.45, 6.5, 6.55, 6.6, 6.65, 6.7, 6.75, 6.8, 6.85, 6.9, 6.95, 7.0, 7.05, 7.1, 7.15, 7.2, 7.25, 7.3, 7.35, 7.4, 7.45, 7.5, 7.55, 7.6, 7.65, 7.7, 7.75, 7.8, 7.85, 7.9, 7.95, 8.0, 8.05, 8.1, 8.15, 8.2, 8.25, 8.3, 8.35, 8.4, 8.45, 8.5, 8.55, 8.6, 8.65, 8.7, 8.75, 8.8, 8.85, 8.9, 8.95, 9.0, 9.05, 9.1, 9.15, 9.2, 9.25, 9.3, 9.35, 9.4, 9.45, 9.5, 9.55, 9.6, 9.65, 9.7, 9.75, 9.8, 9.85, 9.9, 9.95, 10.0, 10.05, 10.1, 10.15, 10.2, 10.25, 10.3, 10.35, 10.4, 10.45, 10.5, 10.55, 10.6, 10.65, 10.7, 10.75, 10.8, 10.85, 10.9, 10.95, 11.0, 11.05, 11.1, 11.15, 11.2, 11.25, 11.3, 11.35, 11.4, 11.45, 11.5, 11.55, 11.6, 11.65, 11.7, 11.75, 11.8, 11.85, 11.9, 11.95, 12.0, 12.05, 12.1, 12.15, 12.2, 12.25, 12.3, 12.35, 12.4, 12.45, 12.5, 12.55, 12.6, 12.65, 12.7, 12.75, 12.8, 12.85, 12.9, 12.95, 13.0, 13.05, 13.1, 13.15, 13.2, 13.25, 13.3, 13.35, 13.4, 13.45, 13.5, 13.55, 13.6, 13.65, 13.7, 13.75, 13.8, 13.85, 13.9, 13.95, 14.0, 14.05, 14.1, 14.15, 14.2, 14.25, 14.3, 14.35, 14.4, 14.45, 14.5, 14.55, 14.6, 14.65, 14.7, 14.75, 14.8, 14.85, 14.9, 14.95, 15.0, 15.05, 15.1, 15.15, 15.2, 15.25, 15.3, 15.35, 15.4, 15.45, 15.5, 15.55, 15.6, 15.65, 15.7, 15.75, 15.8, 15.85, 15.9, 15.95, 16.0, 16.05, 16.1, 16.15, 16.2, 16.25, 16.3, 16.35, 16.4, 16.45, 16.5, 16.55, 16.6, 16.65, 16.7, 16.75, 16.8, 16.85, 16.9, 16.95, 17.0, 17.05, 17.1, 17.15, 17.2, 17.25, 17.3, 17.35, 17.4, 17.45, 17.5, 17.55, 17.6, 17.65, 17.7, 17.75, 17.8, 17.85, 17.9, 17.95, 18.0, 18.05, 18.1, 18.15, 18.2, 18.25, 18.3, 18.35, 18.4, 18.45, 18.5, 18.55, 18.6, 18.65, 18.7, 18.75, 18.8, 18.85, 18.9, 18.95, 19.0, 19.05, 19.1, 19.15, 19.2, 19.25, 19.3, 19.35, 19.4, 19.45, 19.5, 19.55, 19.6, 19.65, 19.7, 19.75, 19.8, 19.85, 19.9, 19.95, 20.0, 20.05, 20.1, 20.15, 20.2, 20.25, 20.3, 20.35, 20.4, 20.45, 20.5, 20.55, 20.6, 20.65, 20.7, 20.75, 20.8, 20.85, 20.9, 20.95, 21.0, 21.05, 21.1, 21.15, 21.2, 21.25, 21.3, 21.35, 21.4, 21.45, 21.5, 21.55, 21.6, 21.65, 21.7, 21.75, 21.8, 21.85, 21.9, 21.95, 22.0, 22.05, 22.1, 22.15, 22.2, 22.25, 22.3, 22.35, 22.4, 22.45, 22.5, 22.55, 22.6, 22.65, 22.7, 22.75, 22.8, 22.85, 22.9, 22.95, 23.0, 23.05, 23.1, 23.15, 23.2, 23.25, 23.3, 23.35, 23.4, 23.45, 23.5, 23.55, 23.6, 23.65, 23.7, 23.75, 23.8, 23.85, 23.9, 23.95, 24.0, 24.05, 24.1, 24.15, 24.2, 24.25, 24.3, 24.35, 24.4, 24.45, 24.5, 24.55, 24.6, 24.65, 24.7, 24.75, 24.8, 24.85, 24.9, 24.95, 25.0, 25.05, 25.1, 25.15, 25.2, 25.25, 25.3, 25.35, 25.4, 25.45, 25.5, 25.55, 25.6, 25.65, 25.7, 25.75, 25.8, 25.85, 25.9, 25.95, 26.0, 26.05, 26.1, 26.15, 26.2, 26.25, 26.3, 26.35, 26.4, 26.45, 26.5, 26.55, 26.6, 26.65, 26.7, 26.75, 26.8, 26.85, 26.9, 26.95, 27.0, 27.05, 27.1, 27.15, 27.2, 27.25, 27.3, 27.35, 27.4, 27.45, 27.5, 27.55, 27.6, 27.65, 27.7, 27.75, 27.8, 27.85, 27.9, 27.95, 28.0, 28.05, 28.1, 28.15, 28.2, 28.25, 28.3, 28.35, 28.4, 28.45, 28.5, 28.55, 28.6, 28.65, 28.7, 28.75, 28.8, 28.85, 28.9, 28.95, 29.0, 29.05, 29.1, 29.15, 29.2, 29.25, 29.3, 29.35, 29.4, 29.45, 29.5, 29.55, 29.6, 29.65, 29.7, 29.75, 29.8, 29.85, 29.9, 29.95, 30.0, 30.05, 30.1, 30.15, 30.2, 30.25, 30.3, 30.35, 30.4, 30.45, 30.5, 30.55, 30.6, 30.65, 30.7, 30.75, 30.8, 30.85, 30.9, 30.95, 31.0, 31.05, 31.1, 31.15, 31.2, 31.25, 31.3, 31.35, 31.4, 31.45, 31.5, 31.55, 31.6, 31.65, 31.7, 31.75, 31.8, 31.85, 31.9, 31.95, 32.0, 32.05, 32.1, 32.15, 32.2, 32.25, 32.3, 32.35, 32.4, 32.45, 32.5, 32.55, 32.6, 32.65, 32.7, 32.75, 32.8, 32.85, 32.9, 32.95, 33.0, 33.05, 33.1, 33.15, 33.2, 33.25, 33.3, 33.35, 33.4, 33.45, 33.5, 33.55, 33.6, 33.65, 33.7, 33.75, 33.8, 33.85, 33.9, 33.95, 34.0, 34.05, 34.1, 34.15, 34.2, 34.25, 34.3, 34.35, 34.4, 34.45, 34.5, 34.55, 34.6, 34.65, 34.7, 34.75, 34.8, 34.85, 34.9, 34.95, 35.0, 35.05, 35.1, 35.15, 35.2, 35.25, 35.3, 35.35, 35.4, 35.45, 35.5, 35.55, 35.6, 35.65, 35.7, 35.75, 35.8, 35.85, 35.9, 35.95, 36.0, 36.05, 36.1, 36.15, 36.2, 36.25, 36.3, 36.35, 36.4, 36.45, 36.5, 36.55, 36.6, 36.65, 36.7, 36.75, 36.8, 36.85, 36.9, 36.95, 37.0, 37.05, 37.1, 37.15, 37.2, 37.25, 37.3, 37.35, 37.4, 37.45, 37.5, 37.55, 37.6, 37.65, 37.7, 37.75, 37.8, 37.85, 37.9, 37.95, 38.0, 38.05, 38.1, 38.15, 38.2, 38.25, 38.3, 38.35, 38.4, 38.45, 38.5, 38.55, 38.6, 38.65, 38.7, 38.75, 38.8, 38.85, 38.9, 38.95, 39.0, 39.05, 39.1, 39.15, 39.2, 39.25, 39.3, 39.35, 39.4, 39.45, 39.5, 39.55, 39.6, 39.65, 39.7, 39.75, 39.8, 39.85, 39.9, 39.95, 40.0, 40.05, 40.1, 40.15, 40.2, 40.25, 40.3, 40.35, 40.4, 40.45, 40.5, 40.55, 40.6, 40.65, 40.7, 40.75, 40.8, 40.85, 40.9, 40.95, 41.0, 41.05, 41.1, 41.15, 41.2, 41.25, 41.3, 41.35, 41.4, 41.45, 41.5, 41.55, 41.6, 41.65, 41.7, 41.75, 41.8, 41.85, 41.9, 41.95, 42.0, 42.05, 42.1, 42.15, 42.2, 42.25, 42.3, 42.35, 42.4, 42.45, 42.5, 42.55, 42.6, 42.65, 42.7, 42.75, 42.8, 42.85, 42.9, 42.95, 43.0, 43.05, 43.1, 43.15, 43.2, 43.25, 43.3, 43.35, 43.4, 43.45, 43.5, 43.55, 43.6, 43.65, 43.7, 43.75, 43.8, 43.85, 43.9, 43.95, 44.0, 44.05, 44.1, 44.15, 44.2, 44.25, 44.3, 44.35, 44.4, 44.45, 44.5, 44.55, 44.6, 44.65, 44.7, 44.75, 44.8, 44.85, 44.9, 44.95, 45.0, 45.05, 45.1, 45.15, 45.2, 45.25, 45.3, 45.35, 45.4, 45.45, 45.5, 45.55, 45.6, 45.65, 45.7, 45.75, 45.8, 45.85, 45.9, 45.95, 46.0, 46.05, 46.1, 46.15, 46.2, 46.25, 46.3, 46.35, 46.4, 46.45, 46.5, 46.55, 46.6, 46.65, 46.7, 46.75, 46.8, 46.85, 46.9, 46.95, 47.0, 47.05, 47.1, 47.15, 47.2, 47.25, 47.3, 47.35, 47.4, 47.45, 47.5, 47.55, 47.6, 47.65, 47.7, 47.75, 47.8, 47.85, 47.9, 47.95, 48.0, 48.05, 48.1, 48.15, 48.2, 48.25, 48.3, 48.35, 48.4, 48.45, 48.5, 48.55, 48.6, 48.65, 48.7, 48.75, 48.8, 48.85, 48.9, 48.95, 49.0, 49.05, 49.1, 49.15, 49.2, 49.25, 49.3, 49.35, 49.4, 49.45, 49.5, 49.55, 49.6, 49.65, 49.7, 49.75, 49.8, 49.85, 49.9, 49.95, 50.0, 50.05, 50.1, 50.15, 50.2, 50.25, 50.3, 50.35, 50.4, 50.45, 50.5, 50.55, 50.6, 50.65, 50.7, 50.75, 50.8, 50.85, 50.9, 50.95, 51.0, 51.05, 51.1, 51.15, 51.2, 51.25, 51.3, 51.35, 51.4, 51.45, 51.5, 51.55, 51.6, 51.65, 51.7, 51.75, 51.8, 51.85, 51.9, 51.95, 52.0, 52.05, 52.1, 52.15, 52.2, 52.25, 52.3, 52.35, 52.4, 52.45, 52.5, 52.55, 52.6, 52.65, 52.7, 52.75, 52.8, 52.85, 52.9, 52.95, 53.0, 53.05, 53.1, 53.15, 53.2, 53.25, 53.3, 53.35, 53.4, 53.45, 53.5, 53.55, 53.6, 53.65, 53.7, 53.75, 53.8, 53.85, 53.9, 53.95, 54.0, 54.05, 54.1, 54.15, 54.2, 54.25, 54.3, 54.35, 54.4, 54.45, 54.5, 54.55, 54.6, 54.65, 54.7, 54.75, 54.8, 54.85, 54.9, 54.95, 55.0, 55.05, 55.1, 55.15, 55.2, 55.25, 55.3, 55.35, 55.4, 55.45, 55.5, 55.55, 55.6, 55.65, 55.7, 55.75, 55.8, 55.85, 55.9, 55.95, 56.0, 56.05, 56.1, 56.15, 56.2, 56.25, 56.3, 56.35, 56.4, 56.45, 56.5, 56.55, 56.6, 56.65, 56.7, 56.75, 56.8, 56.85, 56.9, 56.95, 57.0, 57.05, 57.1, 57.15, 57.2, 57.25, 57.3, 57.35, 57.4, 57.45, 57.5, 57.55, 57.6, 57.65, 57.7, 57.75, 57.8, 57.85, 57.9, 57.95, 58.0, 58.05, 58.1, 58.15, 58.2, 58.25, 58.3, 58.35, 58.4, 58.45, 58.5, 58.55, 58.6, 58.65, 58.7, 58.75, 58.8, 58.85, 58.9, 58.95, 59.0, 59.05, 59.1, 59.15, 59.2, 59.25, 59.3, 59.35, 59.4, 59.45, 59.5, 59.55, 59.6, 59.65, 59.7, 59.75, 59.8, 59.85, 59.9, 59.95, 60.0, 60.05, 60.1, 60.15, 60.2, 60.25, 60.3, 60.35, 60.4, 60.45, 60.5, 60.55, 60.6, 60.65, 60.7, 60.75, 60.8, 60.85, 60.9, 60.95, 61.0, 61.05, 61.1, 61.15, 61.2, 61.25, 61.3, 61.35, 61.4, 61.45, 61.5, 61.55, 61.6, 61.65, 61.7, 61.75, 61.8, 61.85, 61.9, 61.95, 62.0, 62.05, 62.1, 62.15, 62.2, 62.25, 62.3, 62.35, 62.4, 62.45, 62.5, 62.55, 62.6, 62.65, 62.7, 62.75, 62.8, 62.85, 62.9, 62.95, 63.0, 63.05, 63.1, 63.15, 63.2, 63.25, 63.3, 63.35, 63.4, 63.45, 63.5, 63.55, 63.6, 63.65, 63.7, 63.75, 63.8, 63.85, 63.9, 63.95, 64.0, 64.05, 64.1, 64.15, 64.2, 64.25, 64.3, 64.35, 64.4, 64.45, 64.5, 64.55, 64.6, 64.65, 64.7, 64.75, 64.8, 64.85, 64.9, 64.95, 65.0, 65.05, 65.1, 65.15, 65.2, 65.25, 65.3, 65.35, 65.4, 65.45, 65.5, 65.55, 65.6, 65.65, 65.7, 65.75, 65.8, 65.85, 65.9, 65.95, 66.0, 66.05, 66.1, 66.15, 66.2, 66.25, 66.3, 66.35, 66.4, 66.45, 66.5, 66.55, 66.6, 66.65, 66.7, 66.75, 66.8, 66.85, 66.9, 66.95, 67.0, 67.05, 67.1, 67.15, 67.2, 67.25, 67.3, 67.35, 67.4, 67.45, 67.5, 67.55, 67.6, 67.65, 67.7, 67.75, 67.8, 67.85, 67.9, 67.95, 68.0, 68.05, 68.1, 68.15, 68.2, 68.25, 68.3, 68.35, 68.4, 68.45, 68.5, 68.55, 68.6, 68.65, 68.7, 68.75, 68.8, 68.85, 68.9, 68.95, 69.0, 69.05, 69.1, 69.15, 69.2, 69.25, 69.3, 69.35, 69.4, 69.45, 69.5, 69.55, 69.6, 69.65, 69.7, 69.75, 69.8, 69.85, 69.9, 69.95, 70.0, 70.05, 70.1, 70.15, 70.2, 70.25, 70.3, 70.35, 70.4, 70.45, 70.5, 70.55, 70.6, 70.65, 70.7, 70.75, 70.8, 70.85, 70.9, 70.95, 71.0, 71.05, 71.1, 71.15, 71.2, 71.25, 71.3, 71.35, 71.4, 71.45, 71.5, 71.55, 71.6, 71.65, 71.7, 71.75, 71.8, 71.85, 71.9, 71.95, 72.0, 72.05, 72.1, 72.15, 72.2, 72.25, 72.3, 72.35, 72.4, 72.45, 72.5, 72.55, 72.6, 72.65, 72.7, 72.75, 72.8, 72.85, 72.9, 72.95, 73.0, 73.05, 73.1, 73.15, 73.2, 73.25, 73.3, 73.35, 73.4, 73.45, 73.5, 73.55, 73.6, 73.65, 73.7, 73.75, 73.8, 73.85, 73.9, 73.95, 74.0, 74.05, 74.1, 74.15, 74.2, 74.25, 74.3, 74.35, 74.4, 74.45, 74.5, 74.55, 74.6, 74.65, 74.7, 74.75, 74.8, 74.85, 74.9, 74.95, 75.0, 75.05, 75.1, 75.15, 75.2, 75.25, 75.3, 75.35, 75.4, 75.45, 75.5, 75.55, 75.6, 75.65, 75.7, 75.75, 75.8, 75.85, 75.9, 75.95, 76.0, 76.05, 76.1, 76.15, 76.2, 76.25, 76.3, 76.35, 76.4, 76.45, 76.5, 76.55, 76.6, 76.65, 76.7, 76.75, 76.8, 76.85, 76.9, 76.95, 77.0, 77.05, 77.1, 77.15, 77.2, 77.25, 77.3, 77.35, 77.4, 77.45, 77.5, 77.55, 77.6, 77.65, 77.7, 77.75, 77.8, 77.85, 77.9, 77.95, 78.0, 78.05, 78.1, 78.15, 78.2, 78.25, 78.3, 78.35, 78.4, 78.45, 78.5, 78.55, 78.6, 78.65, 78.7, 78.75, 78.8, 78.85, 78.9, 78.95, 79.0, 79.05, 79.1, 79.15, 79.2, 79.25, 79.3, 79.35, 79.4, 79.45, 79.5, 79.55, 79.6, 79.65, 79.7, 79.75, 79.8, 79.85, 79.9, 79.95, 80.0, 80.05, 80.1, 80.15, 80.2, 80.25, 80.3, 80.35, 80.4, 80.45, 80.5, 80.55, 80.6, 80.65, 80.7, 80.75, 80.8, 80.85, 80.9, 80.95, 81.0, 81.05, 81.1, 81.15, 81.2, 81.25, 81.3, 81.35, 81.4, 81.45, 81.5, 81.55, 81.6, 81.65, 81.7, 81.75, 81.8, 81.85, 81.9, 81.95, 82.0, 82.05, 82.1, 82.15, 82.2, 82.25, 82.3, 82.35, 82.4, 82.45, 82.5, 82.55, 82.6, 82.65, 82.7, 82.75, 82.8, 82.85, 82.9, 82.95, 83.0, 83.05, 83.1, 83.15, 83.2, 83.25, 83.3, 83.35, 83.4, 83.45, 83.5, 83.55, 83.6, 83.65, 83.7, 83.75, 83.8, 83.85, 83.9, 83.95, 84.0, 84.05, 84.1, 84.15, 84.2, 84.25, 84.3, 84.35, 84.4, 84.45, 84.5, 84.55, 84.6, 84.65, 84.7, 84.75, 84.8, 84.85, 84.9, 84.95, 85.0, 85.05, 85.1, 85.15, 85.2, 85.25, 85.3, 85.35, 85.4, 85.45, 85.5, 85.55, 85.6, 85.65, 85.7, 85.75, 85.8, 85.85, 85.9, 85.95, 86.0, 86.05, 86.1, 86.15, 86.2, 86.25, 86.3, 86.35, 86.4, 86.45, 86.5, 86.55, 86.6, 86.65, 86.7, 86.75, 86.8, 86.85, 86.9, 86.95, 87.0, 87.05, 87.1, 87.15, 87.2, 87.25, 87.3, 87.35, 87.4, 87.45, 87.5, 87.55, 87.6, 87.65, 87.7, 87.75, 87.8, 87.85, 87.9, 87.95, 88.0, 88.05, 88.1, 88.15, 88.2, 88.25, 88.3, 88.35, 88.4, 88.45, 88.5, 88.55, 88.6, 88.65, 88.7, 88.75, 88.8, 88.85, 88.9, 88.95, 89.0, 89.05, 89.1, 89.15, 89.2, 89.25, 89.3, 89.35, 89.4, 89.45, 89.5, 89.55, 89.6, 89.65, 89.7, 89.75, 89.8, 89.85, 89.9, 89.95, 90.0, 90.05, 90.1, 90.15, 90.2, 90.25, 90.3, 90.35, 90.4, 90.45, 90.5, 90.55, 90.6, 90.65, 90.7, 90.75, 90.8, 90.85, 90.9, 90.95, 91.0, 91.05, 91.1, 91.15, 91.2, 91.25, 91.3, 91.35, 91.4, 91.45, 91.5, 91.55, 91.6, 91.65, 91.7, 91.75, 91.8, 91.85, 91.9, 91.95, 92.0, 92.05, 92.1, 92.15, 92.2, 92.25, 92.3, 92.35, 92.4, 92.45, 92.5, 92.55, 92.6, 92.65, 92.7, 92.75, 92.8, 92.85, 92.9, 92.95, 93.0, 93.05, 93.1, 93.15, 93.2, 93.25, 93.3, 93.35, 93.4, 93.45, 93.5, 93.55, 93.6, 93.65, 93.7, 93.75, 93.8, 93.85, 93.9, 93.95, 94.0, 94.05, 94.1, 94.15, 94.2, 94.25, 94.3, 94.35, 94.4, 94.45, 94.5, 94.55, 94.6, 94.65, 94.7, 94.75, 94.8, 94.85, 94.9, 94.95, 95.0, 95.05, 95.1, 95.15, 95.2, 95.25, 95.3, 95.35, 95.4, 95.45, 95.5, 95.55, 95.6, 95.65, 95.7, 95.75, 95.8, 95.85, 95.9, 95.95, 96.0, 96.05, 96.1, 96.15, 96.2, 96.25, 96.3, 96.35, 96.4, 96.45, 96.5, 96.55, 96.6, 96.65, 96.7, 96.75, 96.8, 96.85, 96.9, 96.95, 97.0, 97.05, 97.1, 97.15, 97.2, 97.25, 97.3, 97.35, 97.4, 97.45, 97.5, 97.55, 97.6, 97.65, 97.7, 97.75, 97.8, 97.85, 97.9, 97.95, 98.0, 98.05, 98.1, 98.15, 98.2, 98.25, 98.3, 98.35, 98.4, 98.45, 98.5, 98.55, 98.6, 98.65, 98.7, 98.75, 98.8, 98.85, 98.9, 98.95, 99.0, 99.05, 99.1, 99.15, 99.2, 99.25, 99.3, 99.35, 99.4, 99.45, 99.5, 99.55, 99.6, 99.65, 99.7, 99.75, 99.8, 99.85, 99.9, 99.95, 100.0, 100.05, 100.1, 100.15, 100.2, 100.25, 100.3, 100.35, 100.4, 100.45, 100.5, 100.52], "ele": [77, 78, 78, 78, 78, 78, 78, 78, 79, 79, 79, 79, 79, 79, 79, 79, 80, 80, 80, 80, 80, 80, 80, 80, 80, 79, 79, 80, 80, 79, 79, 80, 81, 82, 81, 82, 82, 82, 82, 82, 82, 82, 82, 82, 81, 81, 82, 82, 82, 83, 83, 83, 83, 82, 83, 83, 83, 83, 84, 83, 83, 83, 83, 84, 85, 85, 86, 86, 87, 87, 86, 86, 86, 86, 86, 88, 89, 90, 90, 90, 90, 90, 91, 92, 92, 96, 102, 110, 116, 121, 122, 125, 126, 132, 137, 141, 146, 153, 161, 167, 171, 177, 186, 195, 203, 210, 214, 217, 223, 227, 233, 244, 251, 258, 263, 270, 283, 289, 295, 298, 308, 316, 323, 331, 337, 347, 361, 370, 379, 393, 402, 409, 419, 429, 434, 441, 444, 446, 449, 457, 467, 476, 484, 488, 497, 501, 504, 510, 514, 520, 531, 549, 572, 595, 616, 630, 658, 681, 710, 745, 774, 785, 795, 796, 802, 818, 839, 867, 885, 891, 898, 909, 917, 920, 925, 936, 958, 975, 988, 996, 1013, 1026, 1038, 1043, 1048, 1044, 1039, 1040, 1039, 1035, 1039, 1045, 1049, 1063, 1062, 1063, 1064, 1069, 1080, 1084, 1067, 1063, 1061, 1064, 1066, 1062, 1053, 1055, 1039, 1040, 1039, 1035, 1026, 1028, 1010, 1009, 1005, 999, 996, 994, 987, 989, 994, 999, 990, 989, 983, 972, 957, 943, 932, 912, 902, 900, 898, 895, 891, 886, 882, 880, 877, 870, 866, 863, 859, 856, 855, 854, 854, 848, 851, 856, 876, 889, 901, 926, 945, 969, 958, 967, 978, 975, 990, 999, 1012, 1031, 1049, 1048, 1032, 1012, 1016, 1013, 1011, 998, 992, 992, 995, 1001, 1009, 1009, 1008, 1011, 1015, 1009, 993, 975, 956, 932, 918, 930, 934, 933, 942, 951, 958, 976, 982, 986, 984, 976, 972, 968, 965, 960, 969, 979, 989, 1008, 1006, 988, 970, 945, 928, 916, 896, 881, 863, 843, 827, 812, 801, 783, 771, 748, 750, 741, 723, 714, 705, 700, 695, 693, 672, 652, 639, 617, 605, 579, 564, 548, 538, 539, 539, 515, 507, 501, 488, 485, 480, 481, 490, 489, 487, 485, 486, 486, 487, 487, 491, 501, 506, 516, 529, 535, 543, 547, 551, 556, 562, 570, 578, 585, 583, 577, 571, 565, 559, 553, 548, 541, 534, 527, 520, 511, 506, 501, 498, 494, 489, 484, 483, 481, 477, 472, 470, 468, 466, 466, 467, 464, 458, 457, 454, 452, 449, 448, 448, 446, 445, 444, 441, 438, 432, 430, 424, 417, 410, 399, 400, 403, 405, 408, 411, 415, 420, 426, 433, 436, 440, 444, 449, 453, 454, 472, 483, 483, 487, 492, 515, 529, 530, 528, 538, 551, 563, 565, 574, 590, 595, 613, 636, 641, 653, 667, 677, 696, 701, 716, 733, 746, 756, 765, 772, 778, 783, 789, 798, 807, 811, 812, 815, 821, 826, 831, 840, 842, 848, 851, 852, 853, 853, 856, 858, 858, 864, 876, 868, 853, 849, 849, 841, 840, 833, 824, 836, 840, 847, 864, 882, 900, 903, 891, 896, 903, 909, 902, 892, 885, 886, 883, 888, 884, 878, 874, 874, 880, 883, 886, 885, 871, 866, 868, 878, 897, 914, 911, 904, 900, 906, 913, 909, 908, 909, 904, 904, 911, 909, 892, 890, 874, 847, 842, 844, 836, 821, 816, 816, 815, 807, 795, 783, 775, 765, 760, 758, 748, 748, 739, 736, 724, 709, 697, 693, 689, 685, 683, 679, 679, 676, 673, 668, 661, 659, 657, 650, 646, 644, 642, 644, 649, 643, 637, 628, 619, 607, 597, 585, 580, 572, 564, 564, 563, 560, 559, 551, 542, 534, 526, 519, 509, 497, 485, 480, 476, 477, 481, 484, 495, 496, 495, 497, 509, 519, 527, 530, 536, 544, 549, 552, 555, 554, 549, 539, 533, 528, 527, 529, 530, 527, 525, 525, 523, 518, 514, 512, 510, 512, 511, 509, 506, 501, 497, 498, 496, 494, 489, 484, 481, 475, 479, 479, 484, 486, 486, 481, 476, 468, 481, 496, 494, 496, 498, 497, 493, 487, 485, 481, 480, 481, 482, 477, 471, 468, 463, 459, 454, 446, 442, 444, 443, 439, 437, 438, 438, 441, 442, 443, 441, 439, 437, 434, 433, 432, 431, 432, 427, 423, 420, 426, 428, 432, 439, 441, 442, 440, 435, 433, 430, 429, 426, 425, 426, 426, 426, 429, 436, 439, 442, 444, 440, 431, 425, 414, 412, 411, 407, 404, 400, 396, 392, 391, 389, 385, 387, 386, 385, 384, 382, 379, 380, 376, 372, 367, 362, 355, 357, 354, 358, 360, 358, 358, 355, 354, 356, 343, 341, 338, 338, 337, 336, 335, 335, 338, 334, 334, 333, 333, 333, 332, 333, 335, 336, 337, 344, 346, 344, 345, 344, 344, 346, 346, 345, 343, 344, 344, 341, 342, 342, 343, 341, 345, 354, 364, 366, 375, 385, 394, 405, 414, 418, 428, 440, 450, 462, 469, 482, 490, 502, 507, 515, 527, 531, 540, 547, 555, 561, 561, 561, 566, 572, 580, 585, 583, 582, 579, 584, 589, 597, 601, 604, 611, 612, 615, 615, 618, 621, 621, 621, 622, 622, 620, 618, 617, 625, 627, 628, 635, 637, 644, 653, 661, 670, 676, 674, 678, 684, 679, 683, 694, 705, 715, 730, 735, 740, 770, 793, 823, 834, 845, 874, 875, 888, 911, 936, 942, 939, 932, 948, 960, 975, 982, 982, 988, 1002, 1013, 1019, 1023, 1039, 1046, 1064, 1077, 1085, 1092, 1094, 1104, 1110, 1108, 1122, 1112, 1107, 1102, 1088, 1062, 1038, 1024, 997, 973, 946, 929, 905, 883, 871, 849, 831, 811, 788, 772, 754, 738, 715, 699, 685, 665, 645, 633, 618, 607, 590, 581, 574, 569, 563, 555, 550, 537, 533, 533, 533, 532, 522, 516, 512, 512, 516, 521, 521, 511, 498, 488, 472, 464, 452, 444, 436, 424, 409, 399, 391, 385, 373, 369, 367, 366, 368, 369, 371, 369, 364, 364, 362, 361, 361, 363, 365, 365, 367, 368, 369, 368, 369, 369, 376, 385, 388, 392, 395, 399, 401, 405, 406, 404, 405, 411, 413, 417, 419, 419, 419, 419, 424, 425, 423, 421, 423, 425, 423, 427, 428, 428, 427, 428, 429, 431, 431, 434, 437, 439, 442, 445, 445, 446, 448, 448, 452, 456, 459, 462, 463, 463, 464, 464, 467, 468, 470, 474, 479, 480, 480, 483, 486, 490, 500, 507, 513, 517, 523, 528, 529, 530, 535, 544, 553, 559, 571, 580, 589, 593, 589, 583, 580, 575, 571, 566, 565, 570, 574, 574, 577, 583, 591, 601, 604, 609, 615, 618, 619, 619, 619, 617, 616, 614, 610, 615, 622, 630, 636, 632, 634, 638, 640, 642, 642, 644, 643, 638, 629, 621, 620, 623, 623, 620, 616, 625, 640, 647, 654, 663, 669, 677, 681, 684, 686, 685, 687, 689, 684, 683, 688, 684, 678, 670, 658, 649, 647, 645, 646, 639, 642, 635, 626, 625, 628, 635, 626, 616, 611, 607, 603, 603, 610, 616, 620, 622, 621, 623, 635, 644, 647, 656, 672, 679, 682, 684, 688, 694, 710, 723, 734, 746, 755, 762, 773, 797, 817, 842, 852, 864, 871, 888, 905, 915, 910, 902, 895, 889, 875, 870, 866, 856, 846, 835, 821, 813, 807, 803, 797, 787, 779, 773, 764, 755, 742, 735, 725, 716, 706, 696, 687, 678, 671, 665, 659, 657, 651, 651, 651, 652, 653, 653, 654, 658, 665, 668, 671, 671, 670, 673, 677, 680, 680, 679, 688, 696, 703, 707, 707, 706, 706, 709, 715, 718, 719, 725, 730, 742, 743, 736, 732, 729, 722, 714, 715, 712, 708, 705, 706, 707, 708, 710, 710, 714, 717, 717, 718, 719, 721, 724, 728, 730, 732, 731, 732, 735, 741, 749, 767, 768, 774, 775, 771, 767, 772, 768, 761, 754, 739, 738, 738, 734, 734, 742, 746, 756, 757, 756, 756, 758, 757, 754, 756, 755, 764, 763, 762, 764, 768, 772, 778, 770, 770, 771, 777, 786, 794, 805, 815, 820, 831, 834, 835, 848, 870, 852, 830, 817, 787, 761, 739, 728, 715, 715, 723, 726, 721, 719, 721, 718, 714, 710, 705, 703, 696, 691, 685, 677, 664, 657, 650, 652, 648, 641, 633, 624, 613, 613, 609, 604, 593, 586, 579, 579, 575, 570, 568, 563, 559, 556, 551, 547, 540, 540, 540, 542, 537, 536, 533, 531, 534, 539, 540, 537, 533, 531, 528, 525, 521, 516, 508, 511, 512, 515, 516, 517, 517, 519, 518, 514, 513, 510, 508, 501, 495, 489, 482, 479, 473, 468, 465, 456, 444, 432, 425, 414, 405, 403, 396, 384, 375, 364, 353, 347, 343, 342, 336, 323, 315, 308, 303, 295, 286, 278, 266, 259, 251, 242, 233, 223, 213, 206, 203, 201, 201, 195, 185, 180, 178, 177, 176, 175, 174, 172, 172, 171, 171, 171, 169, 168, 167, 168, 169, 167, 164, 162, 161, 159, 158, 158, 158, 157, 156, 152, 151, 151, 150, 152, 153, 156, 157, 160, 166, 174, 178, 184, 189, 196, 201, 204, 210, 213, 215, 216, 219, 220, 222, 226, 233, 240, 244, 247, 250, 256, 259, 263, 268, 271, 274, 279, 283, 287, 290, 291, 295, 299, 303, 307, 314, 316, 317, 319, 322, 325, 328, 331, 334, 338, 341, 340, 343, 347, 354, 356, 361, 364, 370, 377, 384, 389, 395, 404, 410, 412, 416, 425, 429, 432, 434, 432, 435, 438, 447, 453, 462, 469, 480, 484, 490, 497, 502, 510, 515, 522, 527, 532, 540, 549, 553, 563, 569, 576, 578, 584, 591, 599, 607, 617, 625, 627, 630, 631, 630, 632, 635, 643, 652, 661, 668, 674, 682, 687, 695, 698, 704, 706, 713, 719, 726, 726, 733, 738, 746, 755, 757, 763, 764, 779, 794, 809, 821, 835, 847, 864, 881, 902, 925, 953, 978, 997, 1026, 1053, 1076, 1094, 1111, 1122, 1126, 1140, 1142, 1147, 1149, 1166, 1161, 1141, 1131, 1141, 1159, 1166, 1161, 1159, 1153, 1150, 1150, 1168, 1188, 1196, 1190, 1166, 1153, 1156, 1154, 1141, 1117, 1101, 1082, 1064, 1048, 1038, 1019, 1014, 1007, 1011, 1022, 1020, 1013, 1003, 987, 987, 976, 963, 942, 932, 923, 907, 872, 873, 839, 825, 830, 836, 829, 808, 791, 784, 772, 772, 765, 752, 738, 736, 719, 710, 706, 707, 705, 698, 679, 670, 661, 664, 631, 611, 594, 580, 572, 567, 558, 550, 543, 537, 534, 539, 544, 530, 520, 517, 513, 514, 508, 510, 508, 507, 505, 500, 498, 493, 488, 484, 482, 477, 474, 472, 470, 469, 465, 461, 461, 456, 440, 418, 399, 384, 375, 364, 347, 335, 318, 304, 296, 297, 300, 299, 296, 296, 294, 292, 291, 291, 290, 286, 282, 279, 279, 278, 276, 278, 281, 280, 277, 276, 275, 274, 272, 270, 269, 268, 268, 266, 264, 263, 264, 266, 264, 263, 265, 260, 259, 256, 263, 273, 292, 294, 298, 305, 309, 311, 316, 324, 324, 329, 335, 339, 337, 338, 336, 337, 344, 357, 360, 367, 367, 365, 371, 376, 380, 387, 394, 398, 400, 398, 403, 411, 414, 427, 430, 428, 427, 423, 422, 421, 417, 415, 410, 406, 401, 397, 394, 394, 393, 392, 385, 377, 374, 370, 364, 356, 347, 342, 333, 324, 314, 311, 305, 294, 285, 276, 265, 254, 246, 240, 233, 226, 222, 218, 211, 205, 197, 191, 185, 180, 175, 169, 159, 149, 143, 140, 137, 133, 126, 118, 116, 116, 115, 114, 114, 114, 113, 112, 112, 111, 111, 110, 109, 109, 108, 107, 107, 107, 106, 105, 104, 104, 103, 102, 101, 101, 99, 99, 98, 98, 98, 97, 97, 96, 96, 95, 94, 93, 93, 92, 92, 92, 91, 90, 87, 84, 83, 83, 82, 81, 81, 80, 79, 78, 77, 77, 76, 75, 75, 74, 75, 74, 74, 74, 74, 73, 73, 72, 71, 70, 70, 70, 70, 70, 69, 69, 70, 71, 71, 71, 71, 69, 67, 67, 66, 66, 67, 68, 67, 67, 66, 66, 64, 65, 64, 63, 61, 60, 61, 60, 60, 60, 61, 59, 59, 59, 58, 59, 58, 58, 57, 57, 57, 57, 55, 55, 54, 54, 53, 53, 53, 52, 52, 52, 50, 50, 49, 48, 48, 47, 47, 47, 47, 46, 46, 46, 47, 46, 45, 46, 45, 45, 45, 45, 45], "baseH": [0.0, 0.0, 0.0, 0.014286, 0.028571, 0.042857, 0.057143, 0.071429, 0.085714, 0.1, 0.114286, 0.128571, 0.142857, 0.157143, 0.171429, 0.185714, 0.2, 0.214286, 0.228571, 0.242857, 0.257143, 0.271429, 0.285714, 0.3, 0.314286, 0.328571, 0.342857, 0.357143, 0.371429, 0.385714, 0.4, 0.414286, 0.428571, 0.442857, 0.457143, 0.471429, 0.485714, 0.5, 0.514286, 0.528571, 0.542857, 0.557143, 0.571429, 0.585714, 0.6, 0.614286, 0.628571, 0.642857, 0.657143, 0.671429, 0.685714, 0.7, 0.714286, 0.728571, 0.742857, 0.757143, 0.771429, 0.785714, 0.8, 0.814286, 0.828571, 0.842857, 0.857143, 0.871429, 0.885714, 0.9, 0.914286, 0.928571, 0.942857, 0.957143, 0.971429, 0.985714, 1.0, 1.014286, 1.028571, 1.042857, 1.057143, 1.071429, 1.085714, 1.1, 1.114286, 1.128571, 1.142857, 1.157143, 1.171429, 1.185714, 1.2, 1.225063, 1.250125, 1.275188, 1.300251, 1.319556, 1.333841, 1.348127, 1.367432, 1.392495, 1.4118, 1.431105, 1.456167, 1.48123, 1.506293, 1.531355, 1.55066, 1.575723, 1.600786, 1.625848, 1.650911, 1.675974, 1.695279, 1.714584, 1.733889, 1.753194, 1.778256, 1.803319, 1.828382, 1.853444, 1.878507, 1.90357, 1.928632, 1.953695, 1.973, 1.998063, 2.023125, 2.048188, 2.073251, 2.098313, 2.123376, 2.15909, 2.194805, 2.219867, 2.255582, 2.291296, 2.316358, 2.341421, 2.377135, 2.402198, 2.427261, 2.452323, 2.471628, 2.485914, 2.510977, 2.536039, 2.561102, 2.586165, 2.611227, 2.63629, 2.661353, 2.680658, 2.699963, 2.725025, 2.74433, 2.769393, 2.805107, 2.840822, 2.876536, 2.91225, 2.947965, 2.983679, 3.019393, 3.055107, 3.090822, 3.126536, 3.16225, 3.197965, 3.223027, 3.242332, 3.278046, 3.313761, 3.349475, 3.385189, 3.420904, 3.445966, 3.471029, 3.496092, 3.521154, 3.540459, 3.565522, 3.601236, 3.63695, 3.672665, 3.708379, 3.744093, 3.779808, 3.815522, 3.840585, 3.85989, 3.874175, 3.889373, 3.903659, 3.917944, 3.93223, 3.946516, 3.965821, 3.990883, 4.015946, 4.041009, 4.055294, 4.06958, 4.088885, 4.113948, 4.13901, 4.158315, 4.182125, 4.197323, 4.211608, 4.230913, 4.245199, 4.264504, 4.279702, 4.299007, 4.318312, 4.332597, 4.347795, 4.3671, 4.382298, 4.401603, 4.420908, 4.435193, 4.450391, 4.465588, 4.480786, 4.495984, 4.511181, 4.530486, 4.555549, 4.569835, 4.585032, 4.60023, 4.619535, 4.643344, 4.667154, 4.690963, 4.714773, 4.738582, 4.757887, 4.772173, 4.787371, 4.802568, 4.817766, 4.832963, 4.848161, 4.863358, 4.882663, 4.901968, 4.917166, 4.932364, 4.947561, 4.961847, 4.976133, 4.990418, 5.005616, 5.019902, 5.039207, 5.074921, 5.110635, 5.146349, 5.182064, 5.217778, 5.253492, 5.278555, 5.292841, 5.328555, 5.34786, 5.372923, 5.408637, 5.444351, 5.480066, 5.51578, 5.540842, 5.560147, 5.583957, 5.603262, 5.617548, 5.632745, 5.65205, 5.671355, 5.686553, 5.700839, 5.720144, 5.745206, 5.764511, 5.778797, 5.793083, 5.812388, 5.826673, 5.850483, 5.874293, 5.898102, 5.921912, 5.945721, 5.960007, 5.985069, 5.999355, 6.01866, 6.043723, 6.068786, 6.1045, 6.140214, 6.165277, 6.179562, 6.19476, 6.214065, 6.229263, 6.24446, 6.259658, 6.273943, 6.299006, 6.324069, 6.359783, 6.384846, 6.408655, 6.432465, 6.456274, 6.480084, 6.503893, 6.527703, 6.551512, 6.575322, 6.599131, 6.622941, 6.646751, 6.67056, 6.69437, 6.718179, 6.741989, 6.765798, 6.780996, 6.804805, 6.828615, 6.84792, 6.867225, 6.88653, 6.901727, 6.925537, 6.949346, 6.973156, 6.996965, 7.020775, 7.044585, 7.068394, 7.092204, 7.116013, 7.131211, 7.145496, 7.169306, 7.193115, 7.21242, 7.231725, 7.25103, 7.266228, 7.280514, 7.299819, 7.319124, 7.33341, 7.347695, 7.361981, 7.376267, 7.390552, 7.404838, 7.419124, 7.444186, 7.469249, 7.494312, 7.530026, 7.555089, 7.580151, 7.605214, 7.624519, 7.643824, 7.668887, 7.693949, 7.719012, 7.744075, 7.75836, 7.773558, 7.792863, 7.812168, 7.831473, 7.850778, 7.870083, 7.889388, 7.908693, 7.927998, 7.947303, 7.966608, 7.985913, 8.001111, 8.016308, 8.031506, 8.046703, 8.066008, 8.081206, 8.095492, 8.110689, 8.125887, 8.141084, 8.15537, 8.169656, 8.183942, 8.198227, 8.212513, 8.227711, 8.242908, 8.257194, 8.27148, 8.285765, 8.300051, 8.314337, 8.328622, 8.342908, 8.357194, 8.37148, 8.386677, 8.401875, 8.417072, 8.43227, 8.451575, 8.47088, 8.490185, 8.50949, 8.523776, 8.538061, 8.552347, 8.571652, 8.590957, 8.610262, 8.635325, 8.660387, 8.679692, 8.698997, 8.718303, 8.737608, 8.756913, 8.771198, 8.796261, 8.831975, 8.857038, 8.871324, 8.890629, 8.926343, 8.962057, 8.98712, 9.001406, 9.020711, 9.056425, 9.092139, 9.117202, 9.142264, 9.177979, 9.213693, 9.249407, 9.285122, 9.320836, 9.345899, 9.381613, 9.417327, 9.453041, 9.488756, 9.52447, 9.560184, 9.595899, 9.631613, 9.656675, 9.681738, 9.706801, 9.731863, 9.756926, 9.781989, 9.807051, 9.832114, 9.851419, 9.865705, 9.88501, 9.910072, 9.935135, 9.960198, 9.98526, 10.004565, 10.02387, 10.038156, 10.052442, 10.066728, 10.081013, 10.095299, 10.109585, 10.12889, 10.153952, 10.168238, 10.192048, 10.211353, 10.225638, 10.240836, 10.256034, 10.271231, 10.290536, 10.304822, 10.329885, 10.354947, 10.390661, 10.426376, 10.46209, 10.497804, 10.513002, 10.528199, 10.553262, 10.578325, 10.59261, 10.611915, 10.631221, 10.646418, 10.660704, 10.67499, 10.689275, 10.70858, 10.727885, 10.742171, 10.761476, 10.780781, 10.800086, 10.814372, 10.833677, 10.852982, 10.867268, 10.89233, 10.928044, 10.963759, 10.988821, 11.004019, 11.023324, 11.03761, 11.062672, 11.076958, 11.092156, 11.106441, 11.120727, 11.135013, 11.154318, 11.168604, 11.187909, 11.207214, 11.226519, 11.250328, 11.274138, 11.288423, 11.303621, 11.32743, 11.35124, 11.366438, 11.380723, 11.395921, 11.415226, 11.439035, 11.462845, 11.48215, 11.501455, 11.516652, 11.535957, 11.555263, 11.57046, 11.589765, 11.60907, 11.63288, 11.656689, 11.675994, 11.691192, 11.706389, 11.721587, 11.736784, 11.75107, 11.765356, 11.780553, 11.795751, 11.815056, 11.830254, 11.844539, 11.859737, 11.879042, 11.894239, 11.908525, 11.922811, 11.942116, 11.956402, 11.975707, 11.995012, 12.014317, 12.038126, 12.061936, 12.085745, 12.10505, 12.124355, 12.14366, 12.158858, 12.173144, 12.187429, 12.201715, 12.216913, 12.236218, 12.255523, 12.274828, 12.294133, 12.313438, 12.337247, 12.361057, 12.380362, 12.395559, 12.409845, 12.424131, 12.443436, 12.468498, 12.493561, 12.507847, 12.522133, 12.547195, 12.582909, 12.607972, 12.633035, 12.65234, 12.677402, 12.702465, 12.72177, 12.741075, 12.755361, 12.770558, 12.789863, 12.809168, 12.828473, 12.843671, 12.857957, 12.872242, 12.886528, 12.900814, 12.9151, 12.929385, 12.944583, 12.95978, 12.974978, 12.989264, 13.003549, 13.017835, 13.032121, 13.047318, 13.062516, 13.077714, 13.091999, 13.106285, 13.120571, 13.135768, 13.155073, 13.170271, 13.185468, 13.199754, 13.21404, 13.233345, 13.25265, 13.266936, 13.282133, 13.301438, 13.320743, 13.340048, 13.375763, 13.400825, 13.415111, 13.429397, 13.443682, 13.457968, 13.473166, 13.488363, 13.503561, 13.517847, 13.532132, 13.546418, 13.560704, 13.580009, 13.595206, 13.610404, 13.625601, 13.640799, 13.660104, 13.679409, 13.693695, 13.70798, 13.722266, 13.737464, 13.751749, 13.766035, 13.780321, 13.794607, 13.808892, 13.823178, 13.837464, 13.851749, 13.866947, 13.881233, 13.895518, 13.909804, 13.92409, 13.938376, 13.953573, 13.968771, 13.983056, 14.002361, 14.021666, 14.046729, 14.066034, 14.08032, 14.094606, 14.109803, 14.125001, 14.139286, 14.153572, 14.167858, 14.182144, 14.196429, 14.210715, 14.225001, 14.239286, 14.258591, 14.283654, 14.302959, 14.317245, 14.331531, 14.350836, 14.370141, 14.389446, 14.408751, 14.423036, 14.438234, 14.453431, 14.468629, 14.483827, 14.499024, 14.514222, 14.528507, 14.543705, 14.557991, 14.572276, 14.586562, 14.600848, 14.615134, 14.630331, 14.644617, 14.658903, 14.6741, 14.689298, 14.708603, 14.727908, 14.742193, 14.756479, 14.770765, 14.79007, 14.804356, 14.818641, 14.832927, 14.847213, 14.861498, 14.880804, 14.900109, 14.914394, 14.92868, 14.942966, 14.957251, 14.971537, 14.985823, 15.000109, 15.014394, 15.02868, 15.042966, 15.057251, 15.071537, 15.085823, 15.100109, 15.114394, 15.12868, 15.142966, 15.162271, 15.181576, 15.195861, 15.210147, 15.224433, 15.238719, 15.253004, 15.26729, 15.281576, 15.295861, 15.310147, 15.324433, 15.338719, 15.353004, 15.36729, 15.381576, 15.395861, 15.410147, 15.43521, 15.460272, 15.485335, 15.510398, 15.53546, 15.560523, 15.596237, 15.631952, 15.657014, 15.682077, 15.717791, 15.753506, 15.78922, 15.814282, 15.849997, 15.885711, 15.910774, 15.935836, 15.960899, 15.996613, 16.021676, 16.046739, 16.071801, 16.096864, 16.121927, 16.141232, 16.155517, 16.169803, 16.194866, 16.219928, 16.244991, 16.259277, 16.273562, 16.287848, 16.302134, 16.327197, 16.352259, 16.377322, 16.396627, 16.415932, 16.435237, 16.449523, 16.463808, 16.478094, 16.497399, 16.511685, 16.52597, 16.540256, 16.554542, 16.568828, 16.583113, 16.597399, 16.616704, 16.641767, 16.656052, 16.675357, 16.694662, 16.713967, 16.73903, 16.764093, 16.789155, 16.814218, 16.828504, 16.84279, 16.862095, 16.87638, 16.890666, 16.915729, 16.951443, 16.987157, 17.022872, 17.047934, 17.072997, 17.108711, 17.144425, 17.18014, 17.215854, 17.251568, 17.287283, 17.322997, 17.348059, 17.383774, 17.419488, 17.455202, 17.469488, 17.488793, 17.508098, 17.543812, 17.579527, 17.615241, 17.634546, 17.653851, 17.678914, 17.714628, 17.739691, 17.758996, 17.79471, 17.830424, 17.866138, 17.901853, 17.937567, 17.96263, 17.981935, 18.006997, 18.03206, 18.046346, 18.071408, 18.085694, 18.104999, 18.124304, 18.143609, 18.167419, 18.191228, 18.215038, 18.238847, 18.262657, 18.286466, 18.310276, 18.334085, 18.357895, 18.381704, 18.405514, 18.429323, 18.453133, 18.476943, 18.500752, 18.524562, 18.548371, 18.572181, 18.59599, 18.6198, 18.643609, 18.667419, 18.691228, 18.715038, 18.738847, 18.762657, 18.786466, 18.805771, 18.825076, 18.844381, 18.863686, 18.882991, 18.902296, 18.921601, 18.935887, 18.950173, 18.964459, 18.983764, 19.003069, 19.018266, 19.032552, 19.046838, 19.066143, 19.085448, 19.104753, 19.128562, 19.152372, 19.176181, 19.199991, 19.219296, 19.238601, 19.257906, 19.281715, 19.305525, 19.329334, 19.348639, 19.367944, 19.387249, 19.406554, 19.421752, 19.436038, 19.450323, 19.464609, 19.478895, 19.493181, 19.508378, 19.522664, 19.53695, 19.551235, 19.565521, 19.579807, 19.594092, 19.608378, 19.622664, 19.63695, 19.651235, 19.665521, 19.679807, 19.694092, 19.713397, 19.73846, 19.763523, 19.782828, 19.802133, 19.821438, 19.840743, 19.860048, 19.874334, 19.888619, 19.902905, 19.92221, 19.941515, 19.96082, 19.980125, 19.994411, 20.008697, 20.022982, 20.037268, 20.056573, 20.070859, 20.085144, 20.09943, 20.113716, 20.128002, 20.142287, 20.156573, 20.170859, 20.185144, 20.19943, 20.213716, 20.228002, 20.242287, 20.256573, 20.275878, 20.290164, 20.309469, 20.328774, 20.343059, 20.357345, 20.371631, 20.385917, 20.400202, 20.419507, 20.438812, 20.458117, 20.472403, 20.486689, 20.500975, 20.51526, 20.529546, 20.543832, 20.558117, 20.577422, 20.596727, 20.616032, 20.630318, 20.644604, 20.663909, 20.683214, 20.708277, 20.733339, 20.758402, 20.783465, 20.80277, 20.827832, 20.847137, 20.861423, 20.880728, 20.905791, 20.930853, 20.955916, 20.980979, 21.016693, 21.041756, 21.066818, 21.081104, 21.100409, 21.115607, 21.130804, 21.146002, 21.161199, 21.176397, 21.190682, 21.209988, 21.224273, 21.238559, 21.257864, 21.282927, 21.307989, 21.333052, 21.352357, 21.37742, 21.396725, 21.41101, 21.425296, 21.439582, 21.453867, 21.468153, 21.482439, 21.497636, 21.511922, 21.536985, 21.562048, 21.58711, 21.601396, 21.615682, 21.634987, 21.654292, 21.668577, 21.682863, 21.697149, 21.711434, 21.726632, 21.745937, 21.765242, 21.78044, 21.794725, 21.809011, 21.823297, 21.838494, 21.857799, 21.893514, 21.929228, 21.954291, 21.979353, 22.004416, 22.029479, 22.054541, 22.073846, 22.093151, 22.107437, 22.121723, 22.136008, 22.150294, 22.165492, 22.179777, 22.194063, 22.209261, 22.228566, 22.247871, 22.27168, 22.290985, 22.305271, 22.319557, 22.334754, 22.34904, 22.363326, 22.382631, 22.401936, 22.416221, 22.435526, 22.449812, 22.469117, 22.488422, 22.50362, 22.518817, 22.533103, 22.552408, 22.577471, 22.596776, 22.616081, 22.630367, 22.644652, 22.669715, 22.705429, 22.730492, 22.755554, 22.791269, 22.826983, 22.852046, 22.871351, 22.890656, 22.909961, 22.945675, 22.981389, 23.017104, 23.052818, 23.088532, 23.113595, 23.138658, 23.174372, 23.210086, 23.2458, 23.281515, 23.317229, 23.342292, 23.378006, 23.41372, 23.449434, 23.468739, 23.488045, 23.50735, 23.526655, 23.54596, 23.565265, 23.580462, 23.599767, 23.623577, 23.647386, 23.671196, 23.695005, 23.71431, 23.733615, 23.75292, 23.772225, 23.79153, 23.810835, 23.83014, 23.849445, 23.873255, 23.89256, 23.911865, 23.93117, 23.950475, 23.974285, 23.99359, 24.012895, 24.0322, 24.051505, 24.07081, 24.086007, 24.101205, 24.116402, 24.130688, 24.144974, 24.159259, 24.173545, 24.187831, 24.207136, 24.232199, 24.251504, 24.270809, 24.285094, 24.29938, 24.313666, 24.332971, 24.352276, 24.366562, 24.380847, 24.400152, 24.425215, 24.450278, 24.47534, 24.489626, 24.503912, 24.518197, 24.532483, 24.551788, 24.571093, 24.585379, 24.604684, 24.629747, 24.654809, 24.679872, 24.695069, 24.714374, 24.729572, 24.74477, 24.764075, 24.779272, 24.793558, 24.808755, 24.823953, 24.838239, 24.852524, 24.86681, 24.881096, 24.895382, 24.909667, 24.928972, 24.943258, 24.957544, 24.971829, 24.986115, 25.00542, 25.024725, 25.04403, 25.058316, 25.072602, 25.086887, 25.101173, 25.120478, 25.145541, 25.181255, 25.206318, 25.225623, 25.244928, 25.259213, 25.274411, 25.288697, 25.302982, 25.322287, 25.341592, 25.365402, 25.384707, 25.398993, 25.413278, 25.427564, 25.446869, 25.471932, 25.496994, 25.522057, 25.536343, 25.550629, 25.564914, 25.5792, 25.593486, 25.607771, 25.622057, 25.641362, 25.660667, 25.674953, 25.689239, 25.708544, 25.727849, 25.747154, 25.761439, 25.776637, 25.790923, 25.810228, 25.83529, 25.860353, 25.885416, 25.92113, 25.946193, 25.971255, 25.996318, 26.010604, 26.035666, 26.071381, 26.085666, 26.109476, 26.133285, 26.157095, 26.180904, 26.204714, 26.228523, 26.252333, 26.271638, 26.290943, 26.316006, 26.330291, 26.345489, 26.359775, 26.37406, 26.389258, 26.404456, 26.419653, 26.434851, 26.450048, 26.469353, 26.488658, 26.507963, 26.531773, 26.551078, 26.570383, 26.584669, 26.598954, 26.618259, 26.637564, 26.656869, 26.680679, 26.699984, 26.71427, 26.729467, 26.748772, 26.768077, 26.787382, 26.80258, 26.816865, 26.832063, 26.847261, 26.862458, 26.877656, 26.892853, 26.908051, 26.923248, 26.942553, 26.957751, 26.972037, 26.986322, 27.000608, 27.015806, 27.030091, 27.044377, 27.058663, 27.077968, 27.097273, 27.111559, 27.126756, 27.141954, 27.157151, 27.172349, 27.187546, 27.202744, 27.222049, 27.236335, 27.250621, 27.264906, 27.279192, 27.293478, 27.307763, 27.322049, 27.336335, 27.351532, 27.365818, 27.380104, 27.395301, 27.410499, 27.429804, 27.449109, 27.468414, 27.487719, 27.502917, 27.522222, 27.537419, 27.556724, 27.580534, 27.604343, 27.623648, 27.642953, 27.662258, 27.681563, 27.696761, 27.716066, 27.739875, 27.763685, 27.787494, 27.806799, 27.826105, 27.841302, 27.8565, 27.875805, 27.899614, 27.918919, 27.938224, 27.957529, 27.976834, 27.996139, 28.015444, 28.034749, 28.054054, 28.073359, 28.092664, 28.111969, 28.131274, 28.150579, 28.169884, 28.185082, 28.199368, 28.214565, 28.23387, 28.253175, 28.268373, 28.282659, 28.296944, 28.31123, 28.325516, 28.339801, 28.354087, 28.368373, 28.382659, 28.396944, 28.41123, 28.425516, 28.439801, 28.454087, 28.468373, 28.482659, 28.497856, 28.513054, 28.527339, 28.541625, 28.555911, 28.570197, 28.584482, 28.598768, 28.613054, 28.628251, 28.642537, 28.656823, 28.671108, 28.685394, 28.69968, 28.713966, 28.728251, 28.742537, 28.761842, 28.786905, 28.811967, 28.83703, 28.862093, 28.887155, 28.912218, 28.931523, 28.950828, 28.970133, 28.989438, 29.003724, 29.01801, 29.032295, 29.046581, 29.065886, 29.090949, 29.116011, 29.141074, 29.160379, 29.179684, 29.198989, 29.218294, 29.237599, 29.256904, 29.276209, 29.295514, 29.314819, 29.334124, 29.353429, 29.372734, 29.38702, 29.406325, 29.42563, 29.444935, 29.46424, 29.489303, 29.508608, 29.522893, 29.537179, 29.551465, 29.57077, 29.590075, 29.60938, 29.628685, 29.64799, 29.667295, 29.681581, 29.695866, 29.715171, 29.740234, 29.759539, 29.778844, 29.798149, 29.817454, 29.842517, 29.867579, 29.892642, 29.917705, 29.942767, 29.96783, 29.987135, 30.00644, 30.031503, 30.056565, 30.07587, 30.095175, 30.109461, 30.123747, 30.143052, 30.168115, 30.193177, 30.21824, 30.243302, 30.268365, 30.293428, 30.31849, 30.343553, 30.368616, 30.393678, 30.418741, 30.443804, 30.468866, 30.488171, 30.513234, 30.538297, 30.563359, 30.588422, 30.613485, 30.638547, 30.657852, 30.677157, 30.70222, 30.727283, 30.752345, 30.777408, 30.802471, 30.821776, 30.841081, 30.855366, 30.869652, 30.883938, 30.903243, 30.928306, 30.953368, 30.978431, 31.003493, 31.028556, 31.053619, 31.078681, 31.103744, 31.128807, 31.148112, 31.167417, 31.186722, 31.211784, 31.236847, 31.256152, 31.275457, 31.30052, 31.325583, 31.350645, 31.375708, 31.395013, 31.414318, 31.439381, 31.475095, 31.510809, 31.546523, 31.582238, 31.617952, 31.653666, 31.689381, 31.725095, 31.760809, 31.796523, 31.832238, 31.867952, 31.903666, 31.939381, 31.975095, 32.010809, 32.046523, 32.082238, 32.1073, 32.132363, 32.157426, 32.176731, 32.196036, 32.221098, 32.246161, 32.26997, 32.29378, 32.308066, 32.34378, 32.379494, 32.39378, 32.408978, 32.424175, 32.439373, 32.453658, 32.478721, 32.514435, 32.55015, 32.564435, 32.588245, 32.612054, 32.631359, 32.645645, 32.66495, 32.68876, 32.712569, 32.736379, 32.760188, 32.783998, 32.807807, 32.831617, 32.855426, 32.874731, 32.889017, 32.91408, 32.933385, 32.948582, 32.967887, 32.991697, 33.011002, 33.030307, 33.054116, 33.077926, 33.101736, 33.121041, 33.14485, 33.16866, 33.192469, 33.216279, 33.240088, 33.255286, 33.280348, 33.294634, 33.318444, 33.342253, 33.366063, 33.385368, 33.404673, 33.41987, 33.439175, 33.462985, 33.48229, 33.501595, 33.525404, 33.544709, 33.558995, 33.573281, 33.588478, 33.612288, 33.636097, 33.655402, 33.6706, 33.69441, 33.718219, 33.742029, 33.765838, 33.789648, 33.808953, 33.828258, 33.847563, 33.866868, 33.886173, 33.90137, 33.915656, 33.934961, 33.950159, 33.973968, 33.993273, 34.008471, 34.022756, 34.037954, 34.05224, 34.066525, 34.080811, 34.095097, 34.110294, 34.125492, 34.14069, 34.159995, 34.175192, 34.19039, 34.205587, 34.220785, 34.235982, 34.250268, 34.264554, 34.27884, 34.294037, 34.308323, 34.32352, 34.34733, 34.371139, 34.394949, 34.418759, 34.442568, 34.461873, 34.485683, 34.509492, 34.533302, 34.557111, 34.580921, 34.596118, 34.610404, 34.62469, 34.638975, 34.653261, 34.667547, 34.681833, 34.696118, 34.710404, 34.72469, 34.738975, 34.754173, 34.769371, 34.783656, 34.797942, 34.812228, 34.826513, 34.845818, 34.860104, 34.87439, 34.888676, 34.902961, 34.917247, 34.931533, 34.945818, 34.960104, 34.97439, 34.988676, 35.002961, 35.017247, 35.031533, 35.045818, 35.060104, 35.07439, 35.088676, 35.102961, 35.117247, 35.132445, 35.14673, 35.161016, 35.186079, 35.221793, 35.257507, 35.276812, 35.301875, 35.326938, 35.346243, 35.365548, 35.39061, 35.409915, 35.42922, 35.454283, 35.473588, 35.487874, 35.502159, 35.516445, 35.530731, 35.550036, 35.575098, 35.600161, 35.625224, 35.644529, 35.658815, 35.6731, 35.698163, 35.717468, 35.742531, 35.767593, 35.792656, 35.811961, 35.826247, 35.840532, 35.865595, 35.890658, 35.91572, 35.940783, 35.955069, 35.969354, 35.98364, 35.998838, 36.013123, 36.028321, 36.043519, 36.058716, 36.073914, 36.089111, 36.104309, 36.119506, 36.133792, 36.148078, 36.162363, 36.177561, 36.196866, 36.216171, 36.231369, 36.246566, 36.265871, 36.285176, 36.304481, 36.323786, 36.343091, 36.362396, 36.381701, 36.396899, 36.416204, 36.440013, 36.459319, 36.478624, 36.502433, 36.521738, 36.541043, 36.560348, 36.579653, 36.598958, 36.614156, 36.633461, 36.652766, 36.672071, 36.691376, 36.710681, 36.729986, 36.745183, 36.764488, 36.783793, 36.803098, 36.822403, 36.837601, 36.852799, 36.867996, 36.887301, 36.906606, 36.921804, 36.93609, 36.950375, 36.964661, 36.978947, 36.993232, 37.007518, 37.021804, 37.03609, 37.050375, 37.064661, 37.078947, 37.093232, 37.107518, 37.121804, 37.13609, 37.150375, 37.164661, 37.178947, 37.193232, 37.207518, 37.221804, 37.23609, 37.250375, 37.264661, 37.278947, 37.293232, 37.307518, 37.321804, 37.33609, 37.350375, 37.364661, 37.378947, 37.393232, 37.407518, 37.421804, 37.43609, 37.450375, 37.464661, 37.478947, 37.493232, 37.507518, 37.521804, 37.53609, 37.550375, 37.565573, 37.579859, 37.594144, 37.60843, 37.622716, 37.637001, 37.651287, 37.665573, 37.679859, 37.694144, 37.70843, 37.722716, 37.737001, 37.751287, 37.765573, 37.779859, 37.794144, 37.80843, 37.822716, 37.837001, 37.851287, 37.865573, 37.879859, 37.894144, 37.90843, 37.922716, 37.937001, 37.951287, 37.965573, 37.979859, 37.994144, 38.00843, 38.022716, 38.037001, 38.051287, 38.065573, 38.079859, 38.094144, 38.10843, 38.122716, 38.137001, 38.151287, 38.165573, 38.179859, 38.194144, 38.20843, 38.222716, 38.237001, 38.251287, 38.265573, 38.279859, 38.294144, 38.30843, 38.322716, 38.337001, 38.351287, 38.365573, 38.379859, 38.394144, 38.40843, 38.422716, 38.437001, 38.451287, 38.465573, 38.479859, 38.494144, 38.50843, 38.522716, 38.537001, 38.551287, 38.565573, 38.579859, 38.594144, 38.60843, 38.622716, 38.637001, 38.651287, 38.665573, 38.679859, 38.694144, 38.70843, 38.722716, 38.737001, 38.751287, 38.765573, 38.779859, 38.794144, 38.80843, 38.822716, 38.837001, 38.851287, 38.865573, 38.879859, 38.894144, 38.90843, 38.922716, 38.937001, 38.951287, 38.965573]}, "notes": [], "gpxName": "course.gpx", "totalKmGpx": 100.52, "totalDplusGpx": 5613, "builtAt": "2026-12-01 00:05", "surface": {"overall": {"山径": 30.2, "机耕路": 25.3, "公路": 17.4, "绿道": 12.5, "台阶": 10.6, "步道": 4.1}, "runs": [{"start_km": 0, "end_km": 4.1, "category": "绿道", "confidence": "official-roadbook"}, {"start_km": 4.1, "end_km": 10.5, "category": "山径", "confidence": "official-roadbook"}, {"start_km": 10.5, "end_km": 15.0, "category": "台阶", "confidence": "official-roadbook"}, {"start_km": 15.0, "end_km": 17.0, "category": "山径", "confidence": "official-roadbook"}, {"start_km": 17.0, "end_km": 19.0, "category": "机耕路", "confidence": "official-roadbook"}, {"start_km": 19.0, "end_km": 21.5, "category": "公路", "confidence": "official-roadbook"}, {"start_km": 21.5, "end_km": 24.0, "category": "台阶", "confidence": "official-roadbook"}, {"start_km": 24.0, "end_km": 30.0, "category": "山径", "confidence": "official-roadbook"}, {"start_km": 30.0, "end_km": 32.3, "category": "公路", "confidence": "official-roadbook"}, {"start_km": 32.3, "end_km": 34.8, "category": "山径", "confidence": "official-roadbook"}, {"start_km": 34.8, "end_km": 35.3, "category": "公路", "confidence": "official-roadbook"}, {"start_km": 35.3, "end_km": 36.0, "category": "山径", "confidence": "official-roadbook"}, {"start_km": 36.0, "end_km": 37.5, "category": "公路", "confidence": "official-roadbook"}, {"start_km": 37.5, "end_km": 39.0, "category": "山径", "confidence": "official-roadbook"}, {"start_km": 39.0, "end_km": 43.2, "category": "机耕路", "confidence": "official-roadbook"}, {"start_km": 43.2, "end_km": 47.6, "category": "山径", "confidence": "official-roadbook"}, {"start_km": 47.6, "end_km": 49.1, "category": "公路", "confidence": "official-roadbook"}, {"start_km": 49.1, "end_km": 53.0, "category": "机耕路", "confidence": "official-roadbook"}, {"start_km": 53.0, "end_km": 54.5, "category": "步道", "confidence": "official-roadbook"}, {"start_km": 54.5, "end_km": 57.5, "category": "公路", "confidence": "official-roadbook"}, {"start_km": 57.5, "end_km": 62.4, "category": "机耕路", "confidence": "official-roadbook"}, {"start_km": 62.4, "end_km": 66.9, "category": "山径", "confidence": "official-roadbook"}, {"start_km": 66.9, "end_km": 71.1, "category": "机耕路", "confidence": "official-roadbook"}, {"start_km": 71.1, "end_km": 72.3, "category": "绿道", "confidence": "official-roadbook"}, {"start_km": 72.3, "end_km": 78.3, "category": "机耕路", "confidence": "official-roadbook"}, {"start_km": 78.3, "end_km": 80.9, "category": "步道", "confidence": "official-roadbook"}, {"start_km": 80.9, "end_km": 84.4, "category": "台阶", "confidence": "official-roadbook"}, {"start_km": 84.4, "end_km": 87.6, "category": "公路", "confidence": "official-roadbook"}, {"start_km": 87.6, "end_km": 89.6, "category": "山径", "confidence": "official-roadbook"}, {"start_km": 89.6, "end_km": 92.4, "category": "公路", "confidence": "official-roadbook"}, {"start_km": 92.4, "end_km": 99.5, "category": "绿道", "confidence": "official-roadbook"}], "per_cp": [{"cp": "CP1", "name": "五指山月牙湖北岸", "start_km": 0.0, "end_km": 12.3, "shares": {"山径": 52.0, "绿道": 33.3, "台阶": 14.6}}, {"cp": "CP2", "name": "月牙湖", "start_km": 12.3, "end_km": 24.0, "shares": {"台阶": 44.4, "公路": 21.4, "山径": 17.1, "机耕路": 17.1}}, {"cp": "CP3", "name": "瓦坑", "start_km": 24.0, "end_km": 31.1, "shares": {"山径": 84.5, "公路": 15.5}}, {"cp": "CP4", "name": "下溪村", "start_km": 31.1, "end_km": 37.5, "shares": {"山径": 50.0, "公路": 50.0}}, {"cp": "CP5", "name": "溪头村双水驿站", "start_km": 37.5, "end_km": 48.1, "shares": {"山径": 55.7, "机耕路": 39.6, "公路": 4.7}}, {"cp": "CP6", "name": "尧社", "start_km": 48.1, "end_km": 59.6, "shares": {"机耕路": 52.2, "公路": 34.8, "步道": 13.0}}, {"cp": "CP7", "name": "影村散围", "start_km": 59.6, "end_km": 71.1, "shares": {"机耕路": 60.9, "山径": 39.1}}, {"cp": "CP8", "name": "天堂顶机耕路口", "start_km": 71.1, "end_km": 78.3, "shares": {"机耕路": 83.3, "绿道": 16.7}}, {"cp": "CP9", "name": "石门公园桃花源", "start_km": 78.3, "end_km": 86.4, "shares": {"台阶": 43.2, "步道": 32.1, "公路": 24.7}}, {"cp": "CP10", "name": "高山漂流停车场", "start_km": 86.4, "end_km": 92.4, "shares": {"公路": 66.7, "山径": 33.3}}, {"cp": "FINISH", "name": "生态设计小镇（终点）", "start_km": 92.4, "end_km": 99.5, "shares": {"绿道": 100.0}}], "categories": {"绿道": {"color": "#0891B2", "label": "绿道"}, "公路": {"color": "#1D4ED8", "label": "公路"}, "步道": {"color": "#9CA3AF", "label": "步道"}, "台阶": {"color": "#DC2626", "label": "台阶"}, "山径": {"color": "#15803D", "label": "山径"}, "机耕路": {"color": "#CA8A04", "label": "机耕路"}}, "coverage": 100, "manual_notes": ["2026 官方路书赛道解析：绿道、公路、步道、台阶（含魔鬼阶梯）、山径、机耕路。"]}, "track": [[23.701166, 113.723449, 0.0], [23.700177, 113.723073, 0.133], [23.69953, 113.724381, 0.285], [23.698965, 113.725834, 0.447], [23.698227, 113.727158, 0.608], [23.697348, 113.728438, 0.771], [23.696522, 113.729797, 0.939], [23.695218, 113.730549, 1.105], [23.693764, 113.730955, 1.273], [23.692253, 113.731266, 1.446], [23.690752, 113.731657, 1.62], [23.689306, 113.732241, 1.793], [23.688035, 113.733096, 1.959], [23.686819, 113.734078, 2.13], [23.686808, 113.735624, 2.299], [23.686984, 113.73703, 2.476], [23.687509, 113.73849, 2.641], [23.687629, 113.740024, 2.811], [23.686265, 113.740609, 2.978], [23.68502, 113.741412, 3.141], [23.684902, 113.742923, 3.306], [23.685827, 113.744308, 3.482], [23.685975, 113.745941, 3.659], [23.685082, 113.747279, 3.829], [23.68383, 113.748212, 3.999], [23.685025, 113.748626, 4.158], [23.685285, 113.748571, 4.24], [23.685019, 113.749281, 4.319], [23.685416, 113.749857, 4.397], [23.686337, 113.750008, 4.505], [23.687307, 113.750234, 4.623], [23.688069, 113.750281, 4.715], [23.688715, 113.750703, 4.803], [23.689274, 113.751046, 4.88], [23.689796, 113.75136, 4.951], [23.690561, 113.751665, 5.042], [23.690951, 113.751997, 5.105], [23.691176, 113.752523, 5.172], [23.691448, 113.753195, 5.248], [23.691836, 113.754007, 5.346], [23.692201, 113.754824, 5.441], [23.692234, 113.755496, 5.513], [23.692411, 113.756055, 5.576], [23.692516, 113.756221, 5.629], [23.692796, 113.755512, 5.722], [23.693348, 113.755373, 5.786], [23.693036, 113.756036, 5.884], [23.693226, 113.756689, 5.963], [23.693443, 113.755996, 6.046], [23.693623, 113.756705, 6.125], [23.693872, 113.757342, 6.197], [23.694187, 113.757783, 6.258], [23.694264, 113.757573, 6.319], [23.694528, 113.757378, 6.389], [23.694982, 113.757219, 6.455], [23.695039, 113.757644, 6.53], [23.695326, 113.758102, 6.594], [23.695414, 113.758645, 6.661], [23.69595, 113.758873, 6.74], [23.695856, 113.759694, 6.847], [23.696371, 113.760192, 6.937], [23.696843, 113.759956, 6.997], [23.697322, 113.759957, 7.052], [23.698054, 113.759709, 7.143], [23.698601, 113.759701, 7.21], [23.699288, 113.759882, 7.304], [23.699843, 113.760097, 7.373], [23.700008, 113.760608, 7.445], [23.700076, 113.76127, 7.514], [23.700569, 113.761239, 7.59], [23.701583, 113.76095, 7.707], [23.702386, 113.761042, 7.8], [23.703028, 113.76123, 7.876], [23.703669, 113.761392, 7.953], [23.704133, 113.761761, 8.021], [23.704593, 113.762108, 8.089], [23.705257, 113.762464, 8.176], [23.705585, 113.761977, 8.242], [23.706017, 113.761743, 8.304], [23.706598, 113.761703, 8.37], [23.707101, 113.762002, 8.442], [23.707598, 113.762409, 8.52], [23.707515, 113.762951, 8.583], [23.707421, 113.763769, 8.669], [23.707589, 113.764328, 8.74], [23.707811, 113.764706, 8.792], [23.708232, 113.765036, 8.853], [23.708708, 113.765068, 8.909], [23.709119, 113.765306, 8.971], [23.708751, 113.765755, 9.035], [23.708697, 113.766302, 9.095], [23.708759, 113.766838, 9.151], [23.70879, 113.767415, 9.212], [23.708769, 113.767897, 9.263], [23.70876, 113.768526, 9.33], [23.708738, 113.769127, 9.395], [23.708633, 113.769708, 9.458], [23.708455, 113.770225, 9.519], [23.708565, 113.770813, 9.584], [23.708757, 113.771172, 9.635], [23.708814, 113.77164, 9.696], [23.708833, 113.77223, 9.759], [23.708793, 113.772813, 9.826], [23.708699, 113.773498, 9.899], [23.708606, 113.774074, 9.968], [23.708672, 113.774502, 10.025], [23.708821, 113.775116, 10.093], [23.708884, 113.77571, 10.16], [23.708967, 113.776334, 10.227], [23.708855, 113.77676, 10.286], [23.708972, 113.777312, 10.354], [23.708827, 113.77795, 10.428], [23.708542, 113.778847, 10.529], [23.708342, 113.779742, 10.637], [23.707619, 113.780057, 10.727], [23.707449, 113.780557, 10.828], [23.708228, 113.781035, 10.94], [23.708751, 113.781562, 11.03], [23.70908, 113.782328, 11.118], [23.709393, 113.783236, 11.223], [23.709062, 113.783747, 11.3], [23.708764, 113.78437, 11.381], [23.708743, 113.785107, 11.457], [23.708268, 113.785399, 11.528], [23.707577, 113.785195, 11.611], [23.707528, 113.786659, 11.763], [23.707493, 113.788087, 11.912], [23.707412, 113.789074, 12.018], [23.707784, 113.790243, 12.158], [23.70838, 113.791412, 12.306], [23.709203, 113.792145, 12.437], [23.70955, 113.79229, 12.518], [23.709336, 113.791779, 12.576], [23.70986, 113.791624, 12.661], [23.71021, 113.791346, 12.74], [23.710125, 113.791007, 12.789], [23.710133, 113.790672, 12.839], [23.71019, 113.79026, 12.896], [23.709795, 113.789974, 12.954], [23.709531, 113.789594, 13.008], [23.709396, 113.789067, 13.069], [23.709576, 113.788521, 13.132], [23.709732, 113.788019, 13.189], [23.710032, 113.787637, 13.241], [23.710158, 113.787236, 13.285], [23.710319, 113.786669, 13.347], [23.710569, 113.786126, 13.412], [23.710939, 113.785568, 13.483], [23.711202, 113.784809, 13.579], [23.711587, 113.784031, 13.672], [23.712242, 113.783297, 13.781], [23.712909, 113.783108, 13.866], [23.713437, 113.782553, 13.959], [23.714052, 113.782122, 14.043], [23.714878, 113.782354, 14.146], [23.715191, 113.781817, 14.224], [23.715457, 113.781977, 14.285], [23.715766, 113.782031, 14.342], [23.716341, 113.781986, 14.414], [23.71673, 113.782469, 14.481], [23.71706, 113.78316, 14.565], [23.717382, 113.783566, 14.628], [23.71761, 113.784136, 14.697], [23.717785, 113.783704, 14.752], [23.718224, 113.783318, 14.817], [23.718509, 113.782501, 14.909], [23.718895, 113.781713, 15.009], [23.719424, 113.781053, 15.103], [23.720041, 113.78065, 15.186], [23.720688, 113.780536, 15.263], [23.721004, 113.780986, 15.323], [23.721285, 113.781059, 15.379], [23.721421, 113.780493, 15.442], [23.72162, 113.780222, 15.481], [23.722, 113.780263, 15.536], [23.722409, 113.780575, 15.598], [23.72283, 113.78094, 15.659], [23.723243, 113.781375, 15.729], [23.723498, 113.781881, 15.79], [23.723808, 113.782304, 15.847], [23.724139, 113.782782, 15.91], [23.724305, 113.783374, 15.977], [23.724698, 113.783825, 16.046], [23.725126, 113.784297, 16.119], [23.7253, 113.784744, 16.174], [23.725747, 113.785425, 16.263], [23.725982, 113.785968, 16.339], [23.726451, 113.786697, 16.44], [23.726799, 113.786889, 16.511], [23.726816, 113.787477, 16.584], [23.726559, 113.787705, 16.645], [23.726739, 113.788145, 16.706], [23.726721, 113.788801, 16.783], [23.726767, 113.789352, 16.844], [23.726914, 113.789906, 16.908], [23.726986, 113.790547, 16.977], [23.727217, 113.791303, 17.065], [23.727581, 113.791796, 17.134], [23.727893, 113.792166, 17.215], [23.728061, 113.792696, 17.286], [23.728408, 113.792989, 17.341], [23.728952, 113.792945, 17.409], [23.729357, 113.793082, 17.465], [23.729862, 113.792837, 17.536], [23.73063, 113.793064, 17.628], [23.731395, 113.792935, 17.725], [23.73197, 113.79267, 17.801], [23.732762, 113.792518, 17.897], [23.732738, 113.792839, 17.979], [23.732315, 113.793267, 18.046], [23.732104, 113.793466, 18.113], [23.732524, 113.793909, 18.197], [23.732784, 113.794656, 18.28], [23.733494, 113.794708, 18.361], [23.733455, 113.795014, 18.453], [23.732829, 113.795303, 18.529], [23.732482, 113.795835, 18.611], [23.732613, 113.796792, 18.712], [23.732479, 113.798413, 18.879], [23.732818, 113.799933, 19.047], [23.732979, 113.800982, 19.218], [23.73272, 113.802419, 19.388], [23.731762, 113.802927, 19.573], [23.730452, 113.80328, 19.747], [23.729527, 113.804636, 19.923], [23.728933, 113.806042, 20.098], [23.727647, 113.806692, 20.284], [23.72669, 113.807873, 20.465], [23.725308, 113.808173, 20.647], [23.724129, 113.80856, 20.805], [23.723704, 113.808599, 20.908], [23.722911, 113.808584, 20.999], [23.722135, 113.808822, 21.092], [23.721268, 113.808794, 21.189], [23.720432, 113.808824, 21.283], [23.719682, 113.808542, 21.376], [23.718931, 113.808543, 21.468], [23.718177, 113.8084, 21.559], [23.717597, 113.808202, 21.631], [23.717319, 113.807822, 21.684], [23.717072, 113.807083, 21.765], [23.717047, 113.806326, 21.845], [23.716942, 113.805601, 21.924], [23.716853, 113.804959, 21.994], [23.71652, 113.804316, 22.074], [23.716425, 113.803672, 22.146], [23.716226, 113.803242, 22.2], [23.715823, 113.802548, 22.286], [23.715687, 113.801984, 22.349], [23.715319, 113.801295, 22.431], [23.715452, 113.800149, 22.552], [23.715391, 113.799538, 22.618], [23.715771, 113.799098, 22.683], [23.715716, 113.79839, 22.758], [23.715629, 113.797587, 22.844], [23.71595, 113.797256, 22.896], [23.716323, 113.79651, 22.987], [23.715914, 113.796007, 23.058], [23.71562, 113.79537, 23.133], [23.715052, 113.794957, 23.21], [23.714482, 113.794522, 23.289], [23.714045, 113.793981, 23.37], [23.71345, 113.79358, 23.45], [23.712729, 113.793651, 23.534], [23.712049, 113.793701, 23.611], [23.711765, 113.793355, 23.675], [23.711565, 113.792864, 23.756], [23.71086, 113.79299, 23.837], [23.710112, 113.793123, 23.922], [23.70918, 113.793131, 24.038], [23.7087, 113.793301, 24.11], [23.708727, 113.793261, 24.149], [23.708482, 113.793498, 24.201], [23.708197, 113.794063, 24.268], [23.708278, 113.79479, 24.345], [23.708011, 113.795798, 24.456], [23.707707, 113.796452, 24.534], [23.707447, 113.797278, 24.625], [23.707137, 113.797741, 24.685], [23.706775, 113.79832, 24.758], [23.706402, 113.798827, 24.826], [23.705936, 113.798857, 24.882], [23.705616, 113.799144, 24.934], [23.705443, 113.799961, 25.021], [23.705261, 113.80066, 25.105], [23.705673, 113.8012, 25.179], [23.705607, 113.801955, 25.261], [23.705321, 113.802557, 25.332], [23.70528, 113.803477, 25.43], [23.704986, 113.804134, 25.506], [23.70491, 113.805003, 25.598], [23.704435, 113.805812, 25.702], [23.704583, 113.80637, 25.774], [23.704797, 113.806886, 25.838], [23.704771, 113.80752, 25.913], [23.704954, 113.80844, 26.016], [23.704983, 113.809094, 26.087], [23.705054, 113.809867, 26.168], [23.704969, 113.810483, 26.236], [23.70506, 113.811158, 26.307], [23.704968, 113.811921, 26.389], [23.705062, 113.812592, 26.46], [23.705376, 113.8136, 26.578], [23.70542, 113.814499, 26.675], [23.705206, 113.815116, 26.743], [23.704976, 113.815982, 26.836], [23.705254, 113.816814, 26.93], [23.705502, 113.817152, 26.978], [23.706195, 113.81748, 27.064], [23.706361, 113.818107, 27.14], [23.706533, 113.818736, 27.218], [23.706584, 113.819695, 27.324], [23.706676, 113.820736, 27.438], [23.706533, 113.821557, 27.531], [23.706641, 113.822351, 27.621], [23.706773, 113.823225, 27.714], [23.707127, 113.823795, 27.787], [23.707878, 113.824002, 27.889], [23.708632, 113.824118, 27.999], [23.708406, 113.825128, 28.113], [23.708194, 113.826315, 28.245], [23.708854, 113.827207, 28.373], [23.709873, 113.828217, 28.532], [23.710856, 113.828794, 28.696], [23.71061, 113.829961, 28.835], [23.71004, 113.830127, 28.905], [23.709329, 113.830082, 28.989], [23.708869, 113.83014, 29.12], [23.708101, 113.830127, 29.263], [23.707446, 113.830894, 29.411], [23.70785, 113.832294, 29.574], [23.708395, 113.833106, 29.688], [23.708589, 113.834336, 29.837], [23.708517, 113.834706, 29.967], [23.709147, 113.835451, 30.11], [23.709968, 113.835703, 30.207], [23.710816, 113.835797, 30.303], [23.711531, 113.835341, 30.403], [23.712268, 113.835275, 30.492], [23.712736, 113.834994, 30.553], [23.713232, 113.834636, 30.625], [23.713861, 113.83431, 30.704], [23.714497, 113.834444, 30.788], [23.714952, 113.834844, 30.862], [23.71562, 113.834436, 30.965], [23.716393, 113.834058, 31.064], [23.717307, 113.834072, 31.169], [23.7178, 113.83462, 31.266], [23.717502, 113.835032, 31.33], [23.717265, 113.835903, 31.431], [23.717007, 113.837278, 31.584], [23.715803, 113.83705, 31.741], [23.714623, 113.836763, 31.886], [23.713441, 113.837246, 32.033], [23.71354, 113.838509, 32.166], [23.714348, 113.83964, 32.318], [23.714816, 113.840295, 32.433], [23.715552, 113.840799, 32.531], [23.716186, 113.841589, 32.651], [23.7171, 113.842314, 32.787], [23.717085, 113.842989, 32.865], [23.717702, 113.843265, 32.952], [23.71764, 113.844149, 33.058], [23.717176, 113.844854, 33.166], [23.71709, 113.845727, 33.271], [23.71682, 113.846551, 33.38], [23.717649, 113.846733, 33.486], [23.718522, 113.846563, 33.598], [23.719074, 113.846709, 33.706], [23.719268, 113.846266, 33.821], [23.720246, 113.846303, 33.956], [23.720389, 113.846553, 34.068], [23.720449, 113.847399, 34.181], [23.720908, 113.848296, 34.304], [23.721927, 113.848017, 34.461], [23.72249, 113.849479, 34.631], [23.723126, 113.85086, 34.79], [23.723615, 113.851127, 34.876], [23.724025, 113.850503, 34.966], [23.72482, 113.850668, 35.058], [23.725832, 113.850772, 35.172], [23.727081, 113.850172, 35.35], [23.727639, 113.849341, 35.459], [23.728408, 113.849455, 35.571], [23.729041, 113.850145, 35.673], [23.729545, 113.850424, 35.745], [23.730153, 113.850883, 35.832], [23.730917, 113.851601, 35.961], [23.731358, 113.852875, 36.106], [23.731743, 113.853933, 36.228], [23.731945, 113.855335, 36.386], [23.731627, 113.856857, 36.555], [23.731134, 113.857982, 36.69], [23.731103, 113.859372, 36.836], [23.731077, 113.860516, 36.956], [23.730798, 113.862013, 37.12], [23.73006, 113.863065, 37.27], [23.729239, 113.863198, 37.363], [23.728352, 113.863608, 37.471], [23.728402, 113.864345, 37.589], [23.728606, 113.864647, 37.644], [23.728739, 113.86488, 37.688], [23.728834, 113.865125, 37.765], [23.728896, 113.866083, 37.864], [23.728762, 113.867012, 37.963], [23.728467, 113.867858, 38.058], [23.728813, 113.868511, 38.139], [23.72919, 113.869421, 38.242], [23.729742, 113.870101, 38.338], [23.730573, 113.870217, 38.433], [23.731365, 113.870615, 38.535], [23.731921, 113.87136, 38.634], [23.732647, 113.871695, 38.724], [23.733531, 113.871739, 38.824], [23.734029, 113.87124, 38.913], [23.73467, 113.870585, 39.015], [23.73543, 113.870934, 39.124], [23.735982, 113.871421, 39.219], [23.736708, 113.871086, 39.309], [23.737317, 113.87046, 39.407], [23.737916, 113.870057, 39.487], [23.738467, 113.870051, 39.551], [23.739029, 113.870242, 39.631], [23.739572, 113.870129, 39.704], [23.740069, 113.8702, 39.765], [23.740608, 113.870006, 39.832], [23.74081, 113.870219, 39.888], [23.740297, 113.870487, 39.952], [23.739986, 113.870928, 40.012], [23.73967, 113.871283, 40.064], [23.739285, 113.871496, 40.114], [23.739535, 113.871742, 40.163], [23.739635, 113.872123, 40.215], [23.739617, 113.872597, 40.266], [23.739863, 113.872979, 40.316], [23.739997, 113.873455, 40.372], [23.739863, 113.873849, 40.434], [23.73964, 113.874207, 40.5], [23.739431, 113.874678, 40.575], [23.739122, 113.874584, 40.64], [23.738815, 113.875025, 40.7], [23.738742, 113.875543, 40.755], [23.738538, 113.876234, 40.83], [23.738282, 113.876945, 40.912], [23.738397, 113.877542, 40.978], [23.738315, 113.878252, 41.054], [23.738179, 113.87898, 41.147], [23.737667, 113.879496, 41.232], [23.737786, 113.880142, 41.302], [23.737528, 113.880783, 41.376], [23.737795, 113.881113, 41.444], [23.737792, 113.881854, 41.531], [23.737773, 113.882548, 41.616], [23.737689, 113.883286, 41.694], [23.737445, 113.884039, 41.794], [23.736859, 113.884559, 41.881], [23.736453, 113.885384, 41.984], [23.736152, 113.88624, 42.08], [23.736048, 113.886902, 42.151], [23.735857, 113.887642, 42.237], [23.73601, 113.888238, 42.307], [23.73591, 113.888882, 42.376], [23.736313, 113.889308, 42.442], [23.736646, 113.889619, 42.497], [23.737133, 113.889971, 42.569], [23.736853, 113.89022, 42.615], [23.736435, 113.890636, 42.68], [23.736135, 113.89102, 42.733], [23.73585, 113.891418, 42.785], [23.735324, 113.891356, 42.866], [23.734908, 113.891058, 42.922], [23.734557, 113.890795, 42.975], [23.734186, 113.890845, 43.019], [23.733701, 113.890959, 43.079], [23.733191, 113.890752, 43.144], [23.732612, 113.890516, 43.215], [23.732141, 113.890214, 43.276], [23.731588, 113.889867, 43.349], [23.731259, 113.889324, 43.427], [23.730731, 113.889162, 43.505], [23.730076, 113.889404, 43.586], [23.729436, 113.889629, 43.664], [23.728819, 113.889329, 43.742], [23.72816, 113.88965, 43.826], [23.727728, 113.89008, 43.894], [23.727603, 113.890418, 43.934], [23.727349, 113.8909, 43.993], [23.726841, 113.89103, 44.056], [23.726567, 113.890702, 44.106], [23.726252, 113.890324, 44.163], [23.725879, 113.890052, 44.214], [23.725637, 113.889698, 44.262], [23.725245, 113.889429, 44.316], [23.724777, 113.888975, 44.392], [23.724314, 113.88882, 44.45], [23.723904, 113.888824, 44.498], [23.723505, 113.888946, 44.547], [23.72329, 113.888623, 44.598], [23.723058, 113.888169, 44.654], [23.722684, 113.887887, 44.706], [23.722454, 113.887448, 44.763], [23.72221, 113.88707, 44.811], [23.722192, 113.886636, 44.86], [23.722016, 113.886021, 44.929], [23.721842, 113.885497, 44.99], [23.72176, 113.885066, 45.04], [23.721801, 113.884518, 45.098], [23.721948, 113.88402, 45.153], [23.722231, 113.88356, 45.21], [23.722593, 113.88329, 45.271], [23.722737, 113.882846, 45.328], [23.723169, 113.882365, 45.398], [23.723366, 113.881857, 45.46], [23.723323, 113.881212, 45.529], [23.723353, 113.880721, 45.581], [23.723491, 113.880267, 45.634], [23.723346, 113.87965, 45.703], [23.723118, 113.879271, 45.751], [23.722674, 113.879047, 45.807], [23.722206, 113.878485, 45.889], [23.722155, 113.878051, 45.934], [23.721864, 113.877785, 45.98], [23.721494, 113.877406, 46.037], [23.721131, 113.877002, 46.099], [23.720943, 113.876439, 46.162], [23.721049, 113.875927, 46.22], [23.720782, 113.875539, 46.272], [23.720258, 113.875387, 46.339], [23.719777, 113.874846, 46.425], [23.719785, 113.874077, 46.511], [23.719925, 113.873374, 46.589], [23.719712, 113.872799, 46.658], [23.719316, 113.87233, 46.732], [23.718725, 113.871985, 46.818], [23.718272, 113.871451, 46.898], [23.718032, 113.870786, 46.974], [23.717924, 113.870055, 47.052], [23.71823, 113.869301, 47.139], [23.718571, 113.868692, 47.219], [23.718378, 113.867964, 47.299], [23.718021, 113.86753, 47.36], [23.718305, 113.867117, 47.426], [23.717855, 113.866808, 47.491], [23.717518, 113.86637, 47.553], [23.7172, 113.865806, 47.633], [23.717298, 113.865186, 47.7], [23.717119, 113.864709, 47.757], [23.717273, 113.864051, 47.83], [23.717105, 113.863332, 47.907], [23.716458, 113.863143, 47.986], [23.716121, 113.862549, 48.07], [23.715364, 113.862503, 48.169], [23.714567, 113.862504, 48.265], [23.713685, 113.862949, 48.38], [23.713514, 113.8633, 48.444], [23.713556, 113.863242, 48.516], [23.71339, 113.863242, 48.558], [23.713323, 113.863895, 48.632], [23.713416, 113.864578, 48.703], [23.713653, 113.865284, 48.78], [23.71408, 113.865987, 48.866], [23.714737, 113.866495, 48.957], [23.71515, 113.867074, 49.033], [23.715651, 113.867606, 49.112], [23.715219, 113.86827, 49.208], [23.71447, 113.868556, 49.297], [23.714068, 113.869185, 49.386], [23.713237, 113.869281, 49.487], [23.712516, 113.869568, 49.574], [23.712124, 113.870149, 49.657], [23.712423, 113.870723, 49.744], [23.712385, 113.871602, 49.84], [23.712585, 113.872438, 49.934], [23.712216, 113.87326, 50.031], [23.71246, 113.874155, 50.129], [23.712034, 113.874941, 50.231], [23.711661, 113.875673, 50.322], [23.712018, 113.876456, 50.418], [23.711252, 113.87675, 50.519], [23.710804, 113.877518, 50.612], [23.710279, 113.877823, 50.681], [23.709653, 113.878136, 50.763], [23.709059, 113.878628, 50.853], [23.709438, 113.879266, 50.94], [23.709257, 113.880045, 51.034], [23.708857, 113.88084, 51.132], [23.708819, 113.881747, 51.226], [23.708796, 113.882625, 51.319], [23.708775, 113.883591, 51.419], [23.708515, 113.884379, 51.51], [23.708216, 113.88519, 51.601], [23.707846, 113.885896, 51.686], [23.708209, 113.886503, 51.769], [23.707851, 113.887215, 51.858], [23.707684, 113.888071, 51.95], [23.707209, 113.888672, 52.031], [23.706878, 113.889294, 52.112], [23.706742, 113.889961, 52.193], [23.706197, 113.890252, 52.265], [23.70578, 113.89055, 52.341], [23.706415, 113.890733, 52.423], [23.70677, 113.891231, 52.501], [23.706776, 113.89192, 52.573], [23.706681, 113.892541, 52.644], [23.706433, 113.893085, 52.707], [23.706677, 113.893617, 52.774], [23.706999, 113.894439, 52.868], [23.707017, 113.895386, 52.966], [23.707039, 113.896339, 53.065], [23.70672, 113.897219, 53.163], [23.706318, 113.897834, 53.244], [23.706181, 113.898664, 53.332], [23.705943, 113.899204, 53.401], [23.705645, 113.899835, 53.477], [23.704945, 113.900005, 53.563], [23.704326, 113.899777, 53.638], [23.703829, 113.899067, 53.732], [23.703341, 113.898348, 53.828], [23.70282, 113.897618, 53.923], [23.702088, 113.897099, 54.025], [23.701916, 113.896382, 54.107], [23.701892, 113.895698, 54.178], [23.701864, 113.894901, 54.26], [23.701718, 113.894109, 54.346], [23.702004, 113.893435, 54.433], [23.701795, 113.892934, 54.517], [23.701398, 113.89221, 54.612], [23.701243, 113.891305, 54.709], [23.701107, 113.890485, 54.795], [23.701488, 113.890085, 54.879], [23.701784, 113.889469, 54.971], [23.70155, 113.888806, 55.054], [23.701805, 113.888562, 55.114], [23.701405, 113.888268, 55.169], [23.700999, 113.887791, 55.236], [23.700598, 113.887308, 55.305], [23.700306, 113.886752, 55.371], [23.69992, 113.886255, 55.439], [23.699836, 113.885493, 55.527], [23.699539, 113.884704, 55.615], [23.699163, 113.884016, 55.7], [23.699369, 113.883365, 55.774], [23.69975, 113.882715, 55.854], [23.699426, 113.881939, 55.949], [23.698983, 113.881057, 56.066], [23.698308, 113.880975, 56.156], [23.697491, 113.881066, 56.261], [23.696864, 113.880443, 56.357], [23.696346, 113.879669, 56.458], [23.695995, 113.878893, 56.554], [23.695738, 113.878145, 56.638], [23.696361, 113.877709, 56.735], [23.697097, 113.877246, 56.853], [23.696905, 113.876413, 56.941], [23.696949, 113.875683, 57.018], [23.696264, 113.875662, 57.103], [23.695963, 113.875127, 57.191], [23.696308, 113.874791, 57.255], [23.696372, 113.874126, 57.326], [23.696495, 113.873433, 57.398], [23.696369, 113.873091, 57.448], [23.695863, 113.872746, 57.515], [23.695603, 113.872124, 57.602], [23.695477, 113.871391, 57.682], [23.695549, 113.870911, 57.739], [23.695404, 113.870462, 57.791], [23.695131, 113.870068, 57.853], [23.694776, 113.869426, 57.932], [23.69495, 113.868837, 57.999], [23.694776, 113.868123, 58.077], [23.694368, 113.867439, 58.161], [23.694075, 113.866779, 58.236], [23.693935, 113.866308, 58.29], [23.693699, 113.865907, 58.34], [23.693752, 113.865393, 58.404], [23.693962, 113.865032, 58.452], [23.693969, 113.864548, 58.507], [23.693669, 113.86435, 58.576], [23.693047, 113.863877, 58.684], [23.693081, 113.862762, 58.807], [23.693773, 113.862016, 58.928], [23.69292, 113.861619, 59.033], [23.691913, 113.861285, 59.157], [23.692775, 113.860382, 59.293], [23.692712, 113.859217, 59.427], [23.693205, 113.858503, 59.553], [23.692174, 113.858404, 59.681], [23.691804, 113.85807, 59.786], [23.691985, 113.856988, 59.9], [23.692237, 113.856098, 59.996], [23.692461, 113.855191, 60.093], [23.692864, 113.854606, 60.177], [23.692827, 113.854173, 60.252], [23.693, 113.853306, 60.344], [23.69343, 113.852337, 60.458], [23.693361, 113.851713, 60.527], [23.692988, 113.851795, 60.611], [23.692473, 113.851187, 60.706], [23.691906, 113.850675, 60.79], [23.691333, 113.850113, 60.876], [23.690589, 113.850123, 60.969], [23.690086, 113.85057, 61.045], [23.689502, 113.850887, 61.123], [23.688803, 113.850571, 61.208], [23.68853, 113.849829, 61.303], [23.687985, 113.849192, 61.397], [23.687411, 113.848969, 61.476], [23.686657, 113.848952, 61.56], [23.686162, 113.848559, 61.638], [23.685659, 113.84844, 61.712], [23.685159, 113.848833, 61.803], [23.684683, 113.849472, 61.896], [23.684548, 113.850251, 61.985], [23.68378, 113.850098, 62.081], [23.683052, 113.849832, 62.176], [23.682528, 113.849298, 62.257], [23.681987, 113.848683, 62.346], [23.681441, 113.848122, 62.433], [23.681067, 113.847419, 62.516], [23.680459, 113.847065, 62.606], [23.680014, 113.846523, 62.693], [23.679863, 113.845808, 62.77], [23.679998, 113.84509, 62.851], [23.680123, 113.844466, 62.923], [23.680283, 113.843788, 63.009], [23.680235, 113.843342, 63.087], [23.67995, 113.842958, 63.146], [23.679671, 113.842582, 63.201], [23.679479, 113.841789, 63.289], [23.679647, 113.841213, 63.357], [23.680104, 113.840705, 63.433], [23.680679, 113.840456, 63.503], [23.681328, 113.840561, 63.577], [23.681912, 113.840396, 63.658], [23.682361, 113.839895, 63.73], [23.682796, 113.839273, 63.817], [23.683184, 113.838648, 63.896], [23.683718, 113.838168, 63.974], [23.683599, 113.837379, 64.066], [23.683179, 113.83687, 64.137], [23.683115, 113.836427, 64.22], [23.683792, 113.836437, 64.299], [23.684516, 113.836329, 64.385], [23.685162, 113.836035, 64.464], [23.685262, 113.835395, 64.535], [23.685213, 113.834669, 64.617], [23.684778, 113.834019, 64.702], [23.685363, 113.83392, 64.777], [23.685817, 113.833481, 64.849], [23.686435, 113.833228, 64.929], [23.68679, 113.832735, 65.005], [23.686625, 113.832273, 65.061], [23.686506, 113.831725, 65.124], [23.686362, 113.830947, 65.206], [23.686656, 113.830222, 65.29], [23.686552, 113.829422, 65.382], [23.686236, 113.828851, 65.455], [23.686237, 113.828308, 65.511], [23.685787, 113.827874, 65.581], [23.685504, 113.82728, 65.66], [23.685402, 113.826677, 65.741], [23.684977, 113.826379, 65.799], [23.684553, 113.825718, 65.883], [23.684165, 113.825275, 65.948], [23.683688, 113.824906, 66.014], [23.683052, 113.824628, 66.097], [23.682622, 113.823962, 66.182], [23.682148, 113.823839, 66.265], [23.681535, 113.82391, 66.351], [23.681635, 113.823179, 66.438], [23.6816, 113.822552, 66.517], [23.681282, 113.823232, 66.604], [23.680731, 113.823427, 66.679], [23.68031, 113.823255, 66.747], [23.679963, 113.823784, 66.826], [23.679473, 113.824066, 66.903], [23.678904, 113.824038, 66.985], [23.678633, 113.824014, 67.06], [23.678824, 113.82342, 67.128], [23.678681, 113.823009, 67.194], [23.679056, 113.822335, 67.277], [23.679025, 113.821713, 67.348], [23.679094, 113.821044, 67.419], [23.679112, 113.820509, 67.486], [23.679177, 113.8198, 67.561], [23.679272, 113.818965, 67.654], [23.679475, 113.818275, 67.734], [23.679491, 113.817523, 67.814], [23.679654, 113.816726, 67.9], [23.680106, 113.816315, 67.967], [23.680435, 113.815623, 68.052], [23.681186, 113.815889, 68.145], [23.681714, 113.815494, 68.219], [23.682405, 113.815268, 68.307], [23.682976, 113.814915, 68.385], [23.683456, 113.814438, 68.459], [23.683476, 113.813773, 68.536], [23.683211, 113.81331, 68.619], [23.683257, 113.812428, 68.713], [23.683841, 113.811892, 68.803], [23.684325, 113.812008, 68.879], [23.684226, 113.811354, 68.953], [23.684671, 113.810797, 69.036], [23.684409, 113.810101, 69.12], [23.684074, 113.809475, 69.202], [23.683841, 113.808781, 69.279], [23.684432, 113.808213, 69.369], [23.684862, 113.807504, 69.458], [23.685363, 113.807103, 69.542], [23.685929, 113.806797, 69.625], [23.686379, 113.80609, 69.714], [23.686611, 113.80526, 69.808], [23.687005, 113.804457, 69.904], [23.686775, 113.803654, 70.016], [23.686373, 113.803096, 70.123], [23.686298, 113.802183, 70.217], [23.686073, 113.801457, 70.302], [23.685919, 113.800533, 70.401], [23.685453, 113.800633, 70.484], [23.685135, 113.800232, 70.558], [23.684874, 113.799744, 70.646], [23.684802, 113.798974, 70.736], [23.684227, 113.798408, 70.833], [23.684188, 113.79757, 70.925], [23.68474, 113.796917, 71.016], [23.684866, 113.79727, 71.111], [23.685148, 113.797692, 71.197], [23.685924, 113.797574, 71.29], [23.686452, 113.798206, 71.383], [23.686432, 113.797619, 71.466], [23.686054, 113.79699, 71.546], [23.685894, 113.796224, 71.636], [23.685858, 113.795382, 71.727], [23.685966, 113.794504, 71.818], [23.686057, 113.793612, 71.91], [23.685983, 113.792799, 72.001], [23.686351, 113.791975, 72.095], [23.686447, 113.791111, 72.186], [23.686468, 113.79043, 72.258], [23.686418, 113.790355, 72.3], [23.686126, 113.789841, 72.363], [23.685473, 113.789449, 72.452], [23.684899, 113.789927, 72.538], [23.684022, 113.790206, 72.642], [23.683738, 113.789336, 72.746], [23.683745, 113.788388, 72.843], [23.683581, 113.787591, 72.94], [23.68292, 113.787411, 73.029], [23.682437, 113.786698, 73.12], [23.681879, 113.786452, 73.208], [23.681146, 113.786174, 73.3], [23.680745, 113.785452, 73.389], [23.680096, 113.7854, 73.464], [23.6803, 113.786097, 73.541], [23.679935, 113.786308, 73.614], [23.680046, 113.786998, 73.69], [23.680201, 113.787664, 73.763], [23.679898, 113.788321, 73.845], [23.679366, 113.788836, 73.926], [23.679407, 113.789153, 73.996], [23.68009, 113.78914, 74.077], [23.68067, 113.789219, 74.146], [23.680787, 113.789891, 74.224], [23.680599, 113.790611, 74.302], [23.68009, 113.790669, 74.378], [23.679473, 113.790839, 74.458], [23.67878, 113.790605, 74.54], [23.678217, 113.790763, 74.611], [23.677593, 113.79083, 74.685], [23.677763, 113.791356, 74.759], [23.67775, 113.791701, 74.83], [23.678118, 113.792035, 74.903], [23.677434, 113.79227, 74.983], [23.677231, 113.792729, 75.054], [23.677659, 113.793245, 75.13], [23.677637, 113.793947, 75.206], [23.677649, 113.794444, 75.276], [23.676976, 113.794258, 75.356], [23.676629, 113.793728, 75.427], [23.676558, 113.794144, 75.489], [23.676264, 113.794774, 75.569], [23.676215, 113.795354, 75.642], [23.676053, 113.796046, 75.718], [23.676382, 113.79619, 75.793], [23.676913, 113.796251, 75.873], [23.67704, 113.796894, 75.944], [23.677232, 113.797465, 76.014], [23.677527, 113.798076, 76.087], [23.677326, 113.798499, 76.149], [23.676741, 113.798507, 76.214], [23.676239, 113.798648, 76.275], [23.676543, 113.798805, 76.334], [23.676886, 113.799258, 76.4], [23.676623, 113.799807, 76.469], [23.676434, 113.800394, 76.535], [23.676224, 113.800942, 76.597], [23.675979, 113.801604, 76.672], [23.675635, 113.802187, 76.752], [23.675047, 113.802376, 76.83], [23.675407, 113.802479, 76.894], [23.675683, 113.802902, 76.966], [23.675303, 113.80333, 77.027], [23.675082, 113.803804, 77.082], [23.674795, 113.804242, 77.142], [23.674259, 113.80429, 77.204], [23.673905, 113.804476, 77.261], [23.673451, 113.804761, 77.325], [23.672975, 113.804905, 77.381], [23.672568, 113.805304, 77.446], [23.672117, 113.805234, 77.503], [23.672131, 113.804899, 77.568], [23.672538, 113.804798, 77.632], [23.672078, 113.804695, 77.686], [23.671645, 113.804448, 77.742], [23.671141, 113.804375, 77.8], [23.670697, 113.804612, 77.859], [23.670522, 113.805075, 77.912], [23.671031, 113.805136, 77.973], [23.671386, 113.805555, 78.034], [23.671612, 113.806036, 78.092], [23.671467, 113.80652, 78.15], [23.671162, 113.806893, 78.203], [23.670765, 113.807219, 78.26], [23.670772, 113.807681, 78.319], [23.671106, 113.808052, 78.394], [23.671352, 113.808623, 78.467], [23.671732, 113.809071, 78.534], [23.67206, 113.809524, 78.594], [23.672133, 113.810084, 78.656], [23.671962, 113.810524, 78.711], [23.672143, 113.810963, 78.764], [23.671916, 113.811413, 78.82], [23.672248, 113.811748, 78.876], [23.672781, 113.811559, 78.94], [23.673064, 113.811896, 79.016], [23.672679, 113.812361, 79.082], [23.672281, 113.812753, 79.143], [23.671913, 113.813165, 79.203], [23.671519, 113.81355, 79.263], [23.671392, 113.813964, 79.325], [23.671798, 113.814151, 79.39], [23.671812, 113.814648, 79.447], [23.67138, 113.81493, 79.507], [23.671423, 113.815468, 79.566], [23.671445, 113.816008, 79.623], [23.671346, 113.816065, 79.662], [23.670938, 113.816044, 79.71], [23.670532, 113.815967, 79.761], [23.670092, 113.815886, 79.813], [23.66972, 113.815806, 79.863], [23.669323, 113.816074, 79.916], [23.668889, 113.816277, 79.972], [23.668439, 113.816363, 80.025], [23.667838, 113.816247, 80.094], [23.667393, 113.815994, 80.152], [23.666865, 113.815904, 80.216], [23.666299, 113.815991, 80.283], [23.665646, 113.815867, 80.365], [23.665321, 113.81546, 80.425], [23.664801, 113.815061, 80.502], [23.664525, 113.814781, 80.553], [23.664394, 113.814434, 80.592], [23.664401, 113.814041, 80.643], [23.664574, 113.813694, 80.686], [23.664336, 113.813375, 80.733], [23.664211, 113.813008, 80.776], [23.664051, 113.812623, 80.822], [23.663731, 113.81241, 80.879], [23.663403, 113.812322, 80.919], [23.663195, 113.812652, 80.963], [23.6628, 113.812724, 81.011], [23.662398, 113.812734, 81.06], [23.662135, 113.813091, 81.113], [23.661763, 113.813469, 81.172], [23.661424, 113.813642, 81.225], [23.661048, 113.813747, 81.277], [23.660606, 113.813756, 81.33], [23.660167, 113.813698, 81.382], [23.659821, 113.813807, 81.43], [23.659416, 113.813797, 81.479], [23.658937, 113.813639, 81.536], [23.658411, 113.813479, 81.598], [23.658032, 113.813686, 81.646], [23.657657, 113.81393, 81.696], [23.657618, 113.813691, 81.757], [23.658004, 113.81323, 81.823], [23.658347, 113.812752, 81.886], [23.658415, 113.812269, 81.936], [23.658522, 113.811739, 81.994], [23.658482, 113.811327, 82.038], [23.658418, 113.810796, 82.095], [23.658372, 113.810323, 82.144], [23.658387, 113.809656, 82.224], [23.658372, 113.80891, 82.302], [23.658213, 113.808402, 82.36], [23.658195, 113.807794, 82.425], [23.65834, 113.807323, 82.476], [23.658347, 113.806684, 82.544], [23.658353, 113.806191, 82.596], [23.658223, 113.80568, 82.651], [23.658065, 113.804955, 82.728], [23.657468, 113.804502, 82.811], [23.656713, 113.804199, 82.902], [23.656282, 113.803922, 82.96], [23.655677, 113.803537, 83.039], [23.655049, 113.803291, 83.114], [23.654349, 113.8031, 83.196], [23.653786, 113.802718, 83.27], [23.653319, 113.80225, 83.342], [23.652767, 113.801741, 83.424], [23.652327, 113.800944, 83.52], [23.65193, 113.80032, 83.598], [23.651422, 113.799641, 83.689], [23.651064, 113.799026, 83.764], [23.650769, 113.798181, 83.857], [23.650271, 113.797498, 83.947], [23.649933, 113.796871, 84.024], [23.649634, 113.796282, 84.101], [23.649676, 113.795713, 84.164], [23.649427, 113.795075, 84.238], [23.649051, 113.794539, 84.309], [23.648594, 113.794286, 84.395], [23.648114, 113.794522, 84.463], [23.647609, 113.794724, 84.529], [23.647133, 113.794909, 84.59], [23.646635, 113.7949, 84.649], [23.646225, 113.795078, 84.705], [23.645618, 113.795178, 84.776], [23.645094, 113.795363, 84.838], [23.644481, 113.795398, 84.909], [23.643957, 113.795406, 84.968], [23.643471, 113.795394, 85.036], [23.643169, 113.794723, 85.117], [23.643335, 113.793975, 85.196], [23.643698, 113.793385, 85.274], [23.643735, 113.792656, 85.35], [23.643602, 113.791897, 85.429], [23.643515, 113.791124, 85.511], [23.643312, 113.790477, 85.596], [23.642943, 113.789816, 85.677], [23.643255, 113.78908, 85.769], [23.643041, 113.788317, 85.853], [23.642791, 113.787536, 85.938], [23.643378, 113.7872, 86.029], [23.643958, 113.786839, 86.111], [23.644032, 113.786109, 86.196], [23.643641, 113.786096, 86.254], [23.643401, 113.785784, 86.314], [23.643047, 113.785271, 86.382], [23.642917, 113.784715, 86.449], [23.642474, 113.784375, 86.52], [23.642098, 113.784182, 86.567], [23.641753, 113.78384, 86.62], [23.641248, 113.783637, 86.683], [23.641179, 113.783041, 86.748], [23.641415, 113.782565, 86.807], [23.641818, 113.781946, 86.887], [23.642399, 113.781466, 86.969], [23.64313, 113.781239, 87.054], [23.643846, 113.780879, 87.142], [23.644558, 113.780607, 87.227], [23.645213, 113.78013, 87.317], [23.645889, 113.779703, 87.404], [23.646552, 113.779247, 87.492], [23.646835, 113.779132, 87.553], [23.647438, 113.778818, 87.628], [23.648197, 113.778572, 87.717], [23.648986, 113.778284, 87.81], [23.649595, 113.777739, 87.899], [23.649457, 113.777017, 87.988], [23.648685, 113.776677, 88.082], [23.648375, 113.775873, 88.18], [23.647984, 113.775111, 88.272], [23.648321, 113.774355, 88.362], [23.648801, 113.773666, 88.453], [23.648717, 113.772978, 88.538], [23.648023, 113.772672, 88.622], [23.647839, 113.772206, 88.691], [23.648107, 113.771803, 88.751], [23.648436, 113.771835, 88.804], [23.648603, 113.771999, 88.853], [23.649203, 113.772156, 88.924], [23.649587, 113.772547, 88.983], [23.650002, 113.77289, 89.043], [23.650539, 113.773202, 89.113], [23.650998, 113.773271, 89.17], [23.651545, 113.773444, 89.239], [23.652078, 113.773651, 89.303], [23.652533, 113.774055, 89.373], [23.652969, 113.774599, 89.448], [23.653559, 113.774783, 89.52], [23.654156, 113.774771, 89.587], [23.654554, 113.775071, 89.648], [23.654877, 113.775374, 89.698], [23.655418, 113.775733, 89.771], [23.655617, 113.776259, 89.837], [23.656009, 113.776554, 89.909], [23.656629, 113.776025, 90.001], [23.657167, 113.776141, 90.067], [23.657749, 113.776168, 90.136], [23.658183, 113.776073, 90.188], [23.65874, 113.776243, 90.258], [23.658797, 113.77625, 90.318], [23.659258, 113.776566, 90.38], [23.659737, 113.776745, 90.44], [23.66022, 113.77683, 90.5], [23.66086, 113.77672, 90.573], [23.661548, 113.776411, 90.659], [23.662146, 113.775954, 90.742], [23.662697, 113.775293, 90.837], [23.662748, 113.774661, 90.92], [23.662171, 113.774114, 91.012], [23.662229, 113.773304, 91.097], [23.662765, 113.772825, 91.176], [23.663503, 113.772822, 91.271], [23.664143, 113.773388, 91.365], [23.664714, 113.773923, 91.452], [23.66541, 113.774246, 91.542], [23.666173, 113.774088, 91.628], [23.666758, 113.773594, 91.711], [23.667464, 113.773614, 91.794], [23.668176, 113.773755, 91.88], [23.66882, 113.77331, 91.968], [23.669308, 113.773173, 92.049], [23.66954, 113.7732, 92.119], [23.670175, 113.77298, 92.197], [23.670896, 113.77294, 92.282], [23.671494, 113.772373, 92.374], [23.671698, 113.772765, 92.467], [23.67187, 113.773369, 92.556], [23.672668, 113.773369, 92.647], [23.673386, 113.773046, 92.734], [23.674221, 113.772862, 92.83], [23.675013, 113.772834, 92.919], [23.675708, 113.773211, 93.005], [23.676464, 113.773253, 93.094], [23.677194, 113.772837, 93.186], [23.677911, 113.77251, 93.273], [23.678568, 113.772895, 93.368], [23.67915, 113.773131, 93.446], [23.679004, 113.772861, 93.52], [23.678739, 113.77202, 93.611], [23.678418, 113.771165, 93.706], [23.678083, 113.770341, 93.798], [23.677734, 113.769506, 93.892], [23.677484, 113.768625, 93.986], [23.677541, 113.767812, 94.072], [23.677525, 113.76685, 94.171], [23.677282, 113.765976, 94.265], [23.676857, 113.765191, 94.358], [23.676326, 113.764452, 94.454], [23.676283, 113.763543, 94.549], [23.676154, 113.762747, 94.64], [23.67614, 113.761928, 94.733], [23.676395, 113.76103, 94.83], [23.676892, 113.760286, 94.925], [23.677512, 113.759676, 95.018], [23.677898, 113.758854, 95.113], [23.678141, 113.757959, 95.209], [23.67857, 113.757216, 95.299], [23.679073, 113.756506, 95.391], [23.679567, 113.755865, 95.477], [23.680089, 113.755299, 95.559], [23.680575, 113.754808, 95.634], [23.681069, 113.754324, 95.708], [23.681647, 113.753727, 95.797], [23.682154, 113.753028, 95.888], [23.682627, 113.752256, 95.983], [23.682938, 113.751418, 96.076], [23.682843, 113.750545, 96.167], [23.682721, 113.749725, 96.253], [23.682802, 113.748832, 96.346], [23.683324, 113.748186, 96.438], [23.684023, 113.747971, 96.524], [23.684763, 113.747522, 96.619], [23.68532, 113.746889, 96.709], [23.685807, 113.746121, 96.804], [23.686055, 113.745332, 96.891], [23.685851, 113.744446, 96.987], [23.685319, 113.743721, 97.082], [23.684839, 113.742926, 97.18], [23.684764, 113.742039, 97.274], [23.685095, 113.741292, 97.363], [23.685799, 113.740816, 97.457], [23.68654, 113.74047, 97.547], [23.687352, 113.740243, 97.641], [23.687794, 113.739573, 97.728], [23.687532, 113.738712, 97.823], [23.687133, 113.737822, 97.925], [23.686945, 113.737025, 98.014], [23.687017, 113.736385, 98.103], [23.686745, 113.735516, 98.197], [23.686562, 113.734609, 98.292], [23.687046, 113.733925, 98.387], [23.6877, 113.733372, 98.482], [23.688389, 113.732761, 98.582], [23.689134, 113.732286, 98.679], [23.68991, 113.731904, 98.775], [23.690702, 113.731609, 98.869], [23.691547, 113.731355, 98.968], [23.692385, 113.731262, 99.063], [23.69324, 113.731092, 99.161], [23.694062, 113.73083, 99.257], [23.694931, 113.730634, 99.356], [23.695729, 113.73027, 99.453], [23.696471, 113.729797, 99.55], [23.69695, 113.729025, 99.646], [23.697442, 113.728245, 99.743], [23.697951, 113.727494, 99.839], [23.698484, 113.726752, 99.936], [23.698899, 113.725909, 100.034], [23.699196, 113.72501, 100.132], [23.699597, 113.724166, 100.229], [23.699982, 113.723313, 100.327], [23.7007, 113.723037, 100.431], [23.701312, 113.723579, 100.52]], "start": {"lat": 23.701166, "lon": 113.723449}, "finish": {"lat": 23.701312, "lon": 113.723579}};</script>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+const DATA = window.RACE_DATA;
+const $ = (sel) => document.querySelector(sel);
+
+function hhmmToMin(s) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(s).trim());
+  if (!m) return null;
+  const h = Number(m[1]), mm = Number(m[2]);
+  if (h > 23 || mm > 59) return null;
+  return h * 60 + mm;
+}
+function minToClock(absMin) {
+  const total = ((Math.round(absMin) % 1440) + 1440) % 1440;
+  const h = Math.floor(total / 60), m = total % 60;
+  return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+}
+function daysLater(absMin) { return Math.floor(Math.round(absMin) / 1440); }
+function elapsedLabel(min) {
+  const m = Math.round(min);
+  const h = Math.floor(m / 60), r = m % 60;
+  return h + " h " + String(r).padStart(2, "0") + " m";
+}
+function nightAt(absMin) {
+  const t = ((Math.round(absMin) % 1440) + 1440) % 1440;
+  return t < DATA.sunriseMin || t > DATA.sunsetMin;
+}
+
+function computePlan(startMin, stops, paces) {
+  const totalAid = stops.reduce((a, b) => a + (Number(b) || 0), 0);
+  let cumMoving = 0, aidSoFar = 0;
+  const rows = [];
+  DATA.cps.forEach((cp, i) => {
+    const seg = DATA.segments[i];
+    const pace = Number(paces[i]) || 0;
+    const movingMin = pace * seg.lengthKm;
+    cumMoving += movingMin;
+    const arrival = startMin + cumMoving + aidSoFar;
+    const stop = Number(stops[i]) || 0;
+    const departure = arrival + stop;
+    aidSoFar += stop;
+    rows.push({
+      cp, seg, arrival, departure, movingMin,
+      cumElapsed: cumMoving + aidSoFar,
+      pace: pace,
+      night: nightAt(arrival),
+    });
+  });
+  const finish = rows.length ? rows[rows.length - 1].departure : startMin;
+  return { rows, finish, totalAid, movingTotal: cumMoving, paces: paces };
+}
+
+function modelPaces(targetHours, stops) {
+  const totalAid = stops.reduce((a, b) => a + (Number(b) || 0), 0);
+  const baseTotalHours = DATA.segments.reduce((a, s) => a + s.baseHours, 0);
+  const movingTargetMin = Math.max(30, targetHours * 60 - totalAid);
+  const scale = movingTargetMin / (baseTotalHours * 60);
+  return DATA.segments.map((s) => (s.lengthKm > 0 ? (s.baseHours * 60 * scale) / s.lengthKm : 0));
+}
+
+let PACE_ARR = [];
+let STOPS_DEFAULT = [];
+function currentStops() {
+  return DATA.cps.map((c, i) => {
+    const el = document.querySelector('input.stop[data-i="' + i + '"]');
+    return el ? Number(el.value) || 0 : (STOPS_DEFAULT[i] != null ? STOPS_DEFAULT[i] : c.aid);
+  });
+}
+
+function durLabel(min) {
+  const m = Math.round(min);
+  const h = Math.floor(m / 60), r = m % 60;
+  return h > 0 ? h + "h" + String(r).padStart(2, "0") : r + "m";
+}
+
+function escHtml(v) {
+  return String(v == null ? "" : v).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+}
+
+function barHtml(runs) {
+  if (!runs || !runs.length) return "";
+  const cats = (DATA.surface && DATA.surface.categories) || {};
+  const total = runs.reduce((sum, r) => sum + Math.max(0, r.end_km - r.start_km), 0) || 1;
+  const spans = runs.map((r) => {
+    const pct = (Math.max(0, r.end_km - r.start_km) / total) * 100;
+    const color = (cats[r.category] || {}).color || "#9CA3AF";
+    return '<span title="' + escHtml(r.category) + ' ' + r.start_km.toFixed(1) + '–' + r.end_km.toFixed(1) + ' km" style="width:' + pct.toFixed(2) + "%;background:" + color + '"></span>';
+  }).join("");
+  return '<div class="bar">' + spans + "</div>";
+}
+
+let SPARK_UID = 0;
+function sparkHtml(ele, wide, markerRatio) {
+  if (!ele || ele.length < 2) return "";
+  const W = wide ? 300 : 84, H = wide ? 44 : 26, P = 2;
+  const min = Math.min.apply(null, ele), max = Math.max.apply(null, ele);
+  const span = max - min || 1;
+  const pts = ele.map((e, i) => [
+    P + (i / (ele.length - 1)) * (W - 2 * P),
+    H - P - ((e - min) / span) * (H - 2 * P),
+  ]);
+  function smooth(ps) {
+    if (ps.length < 2) return "";
+    let d = "M " + ps[0][0].toFixed(1) + " " + ps[0][1].toFixed(1);
+    for (let i = 0; i < ps.length - 1; i++) {
+      const p0 = ps[Math.max(0, i - 1)], p1 = ps[i], p2 = ps[i + 1], p3 = ps[Math.min(ps.length - 1, i + 2)];
+      const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += " C " + c1x.toFixed(1) + " " + c1y.toFixed(1) + ", " + c2x.toFixed(1) + " " + c2y.toFixed(1) + ", " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  const line = smooth(pts);
+  if (!wide) {
+    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" width="84" height="26"><path d="' + line + '" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  }
+  const uid = "sparkg" + (++SPARK_UID);
+  let marker = "";
+  if (markerRatio != null && markerRatio >= 0 && markerRatio <= 1) {
+    const pos = markerRatio * (pts.length - 1);
+    const i0 = Math.floor(pos), i1 = Math.min(pts.length - 1, i0 + 1);
+    const t = pos - i0;
+    const mx = pts[i0][0] + (pts[i1][0] - pts[i0][0]) * t;
+    const my = pts[i0][1] + (pts[i1][1] - pts[i0][1]) * t;
+    marker = '<line x1="' + mx.toFixed(1) + '" y1="2" x2="' + mx.toFixed(1) + '" y2="' + (H - P) + '" stroke="#EA580C" stroke-width="1" stroke-dasharray="2 2" opacity="0.75"/>' +
+      '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="3.2" fill="#EA580C" stroke="#fff" stroke-width="1.2"/>';
+  }
+  const last = pts[pts.length - 1], first = pts[0];
+  const area = line + " L " + last[0].toFixed(1) + " " + (H - P) + " L " + first[0].toFixed(1) + " " + (H - P) + " Z";
+  return '<svg class="spark spark-wide" viewBox="0 0 ' + W + ' ' + H + '">' +
+    '<defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0%" stop-color="#94A3B8" stop-opacity="0.35"/>' +
+    '<stop offset="100%" stop-color="#94A3B8" stop-opacity="0"/>' +
+    '</linearGradient></defs>' +
+    '<line x1="0" y1="' + (H - P) + '" x2="' + W + '" y2="' + (H - P) + '" stroke="#e2e8f0" stroke-width="1"/>' +
+    '<path d="' + area + '" fill="url(#' + uid + ')"/>' +
+    '<path d="' + line + '" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="' + first[0].toFixed(1) + '" cy="' + first[1].toFixed(1) + '" r="2.4" fill="#fff" stroke="#1D4ED8" stroke-width="1.4"/>' +
+    '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.6" fill="#1D4ED8"/>' +
+    marker +
+    '</svg>';
+}
+
+function legendHtml(runs) {
+  if (!runs || !runs.length) return "";
+  const cats = (DATA.surface && DATA.surface.categories) || {};
+  const lens = {};
+  const order = [];
+  let total = 0;
+  runs.forEach((r) => {
+    const len = Math.max(0, Number(r.end_km) - Number(r.start_km));
+    if (len <= 0) return;
+    if (!(r.category in lens)) { lens[r.category] = 0; order.push(r.category); }
+    lens[r.category] += len;
+    total += len;
+  });
+  if (!total) return "";
+  return '<div class="mini-legend">' + order.map((cat) => {
+    const meta = cats[cat] || {};
+    const pct = Math.round((lens[cat] / total) * 100);
+    return '<span><i style="background:' + (meta.color || "#999") + '"></i>' + escHtml(meta.label || cat) + ' ' + pct + '%</span>';
+  }).join("") + "</div>";
+}
+
+function starsHtml(level) {
+  if (!level) return "";
+  const colors = { 5: "#B91C1C", 4: "#C2410C", 3: "#A16207", 2: "#4D7C0F", 1: "#15803D" };
+  const c = colors[level] || "#334155";
+  return '<span style="color:' + c + ';letter-spacing:1px">' + "★".repeat(level) + "☆".repeat(5 - level) + "</span>";
+}
+
+let M_SEL = 0;
+let LAST_PLAN = null;
+let LAST_START_MIN = DATA.startMin;
+let LOC_MARKER = null;
+let GPS = null;  // {lat, lon, km, acc, offRoute}
+let GPS_MSG = null;
+let USER_PICKED = false;
+let SCROLL_LOCK = false;
+
+function updateGps(pos) {
+  const lat = pos.coords.latitude, lon = pos.coords.longitude, acc = pos.coords.accuracy || 999;
+  let best = 0, bestD = Infinity;
+  for (let i = 0; i < DATA.track.length; i++) {
+    const t = DATA.track[i];
+    const dLat = (t[0] - lat) * 111320;
+    const dLon = (t[1] - lon) * 111320 * Math.cos(lat * Math.PI / 180);
+    const d = dLat * dLat + dLon * dLon;
+    if (d < bestD) { bestD = d; best = i; }
+  }
+  const distM = Math.sqrt(bestD);
+  const km = DATA.track[best][2];
+  const offRoute = distM > 2000;
+  const first = !GPS;
+  GPS = { lat, lon, km, acc, offRoute };
+  if (LOC_MARKER) {
+    LOC_MARKER.setLatLng([lat, lon]);
+    LOC_MARKER.setStyle({ opacity: 1, fillOpacity: 1 });
+  }
+  if (first && typeof MAP !== "undefined" && MAP) MAP.setView([lat, lon], 16);
+  if (offRoute) {
+    // 离赛道太远：不把当前位置当成赛道里程，也不打断用户选择的 CP
+    setGpsHint("GPS 不在赛道上（距轨迹 " + (distM / 1000).toFixed(1) + " km）");
+    mRender();
+    updateChartGps();
+    return;
+  }
+  if (!USER_PICKED) {
+    let idx = DATA.cps.findIndex((c) => c.km > km + 0.05);
+    if (idx < 0) idx = DATA.cps.length - 1;
+    M_SEL = idx;
+  }
+  mRender();
+  if (LAST_PLAN) renderPlanCards(LAST_PLAN, LAST_START_MIN);
+  updateChartGps();
+  setGpsHint(acc <= 50 ? "GPS 正常（±" + Math.round(acc) + "m）" : "信号弱（±" + Math.round(acc) + "m）");
+}
+
+let GPS_WATCH = null;
+function startWatch() {
+  if (!navigator.geolocation || GPS_WATCH) return;
+  GPS_WATCH = navigator.geolocation.watchPosition(
+    (pos) => updateGps(pos),
+    () => {},
+    { enableHighAccuracy: true, maximumAge: 20000, timeout: 30000 }
+  );
+}
+
+function locateMe() {
+  if (!navigator.geolocation) {
+    setGpsHint("此浏览器不支持定位");
+    return;
+  }
+  setGpsHint("定位中…");
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      updateGps(pos);
+      // 点击「定位我」总是把地图移回当前位置（即使不是首次定位）
+      if (typeof MAP !== "undefined" && MAP) {
+        MAP.setView([pos.coords.latitude, pos.coords.longitude], 16);
+      }
+      startWatch();
+    },
+    (err) => {
+      setGpsHint(err && err.code === 1 ? "未授权定位（可点「定位我」重试）" : "定位失败，信号弱或超时");
+    },
+    { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 }
+  );
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (GPS_WATCH) { navigator.geolocation.clearWatch(GPS_WATCH); GPS_WATCH = null; }
+  } else if (GPS) {
+    startWatch();
+  }
+});
+
+function setGpsHint(text) {
+  GPS_MSG = text;
+  const el = document.getElementById("gpsHint");
+  if (el) el.textContent = text;
+}
+
+function absMinutesOfIso(iso) {
+  if (!iso) return 0;
+  const d = new Date(iso);
+  const race = new Date(DATA.date + "T00:00:00");
+  return Math.round((d.getTime() - race.getTime()) / 60000);
+}
+
+function mRender() {
+  if (!LAST_PLAN) return;
+  const status = document.getElementById("mStatus");
+  const cpsBar = document.getElementById("mCps");
+  if (!status || !cpsBar) return;
+  const cps = DATA.cps;
+  const i = Math.max(0, Math.min(M_SEL, cps.length - 1));
+  const cp = cps[i];
+  const row = LAST_PLAN.rows[i];
+  const seg = DATA.segments[i];
+  const now = new Date();
+  const nowTxt = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  function isoClock(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  const cutoffMin = cp.cutoff ? absMinutesOfIso(cp.cutoff) : null;
+  const cutoffTxt = cutoffMin != null
+    ? minToClock(cutoffMin % 1440) + (Math.floor(cutoffMin / 1440) > 0 ? "⁺¹" : "")
+    : "";
+  const arriveTxt = minToClock(row.arrival) + (daysLater(row.arrival) > 0 ? "⁺¹" : "");
+  let marginTxt = "";
+  if (cp.cutoff) {
+    const margin = Math.round(absMinutesOfIso(cp.cutoff) - row.arrival);
+    marginTxt = margin >= 0 ? margin + " 分" : "超 " + (-margin) + " 分";
+  }
+  const segStart = i > 0 ? cps[i - 1].km : 0;
+  const gpsUsable = GPS && !GPS.offRoute;
+  const curKm = gpsUsable ? GPS.km : segStart;
+  const totalKm = DATA.distanceKm || 99.5;
+  const remainKm = Math.max(0, cp.km - curKm);
+  const segLabel = (i > 0 ? cps[i - 1].id : "起点") + "→" + cp.id;
+  const nowMinClock = now.getHours() * 60 + now.getMinutes();
+  const stops = currentStops();
+  let segDplus = Math.round(cp.dplus || 0);
+  let segDminus = Math.round(cp.dminus || 0);
+  let official = officialRemaining(i, curKm, gpsUsable);
+  let totalDplus = official.up;
+  let totalDminus = official.dn;
+  let segEta = arriveTxt;
+  let totalEta = LAST_PLAN
+    ? minToClock(LAST_PLAN.finish) + (daysLater(LAST_PLAN.finish) > 0 ? "⁺¹" : "")
+    : "—";
+  if (gpsUsable) {
+    segDplus = dplusBetween(curKm, cp.km);
+    segDminus = dminusBetween(curKm, cp.km);
+    official = officialRemaining(i, curKm, true);
+    totalDplus = official.up;
+    totalDminus = official.dn;
+    // 用当前计划（会随每段配速/停留修改）推算剩余时间，保证与卡片/预计冲线一致
+    const pace = LAST_PLAN.rows[i].pace || 0;
+    const planAtCur = row.arrival - Math.max(0, cp.km - curKm) * pace;
+    const etaSegAbs = nowMinClock + Math.max(0, row.arrival - planAtCur);
+    segEta = minToClock(etaSegAbs) + (etaSegAbs >= 1440 ? "⁺¹" : "");
+    const etaTotalAbs = nowMinClock + Math.max(0, LAST_PLAN.finish - planAtCur);
+    totalEta = minToClock(etaTotalAbs) + (etaTotalAbs >= 1440 ? "⁺¹" : "");
+  }
+  const totalRemain = Math.max(0, totalKm - curKm);
+  const gpsText = GPS_MSG || (GPS ? (GPS.acc <= 50 ? "GPS 正常（±" + Math.round(GPS.acc) + "m）" : "信号弱（±" + Math.round(GPS.acc) + "m）") : "GPS 未开启（点「定位我」）");
+  status.innerHTML =
+    '<div class="row"><span class="stat-title">行进状态</span>　现在 <b>' + nowTxt + '</b></div>' +
+    '<div class="row">当前分段：<b>' + escHtml(segLabel) + '</b></div>' +
+    '<div class="row">分段剩余：' + remainKm.toFixed(1) + ' km · ↑' + segDplus + ' m · ↓' + segDminus + ' m</div>' +
+    '<div class="row">预计完成：' + segEta + (cutoffTxt ? ' ｜ 关门：' + cutoffTxt : '') + '</div>' +
+    '<div class="row">全程剩余：' + totalRemain.toFixed(1) + ' km · ↑' + totalDplus + ' m · ↓' + totalDminus + ' m</div>' +
+    '<div class="row">预计完成：' + totalEta + '</div>' +
+    '<div class="row dim" id="gpsHint">' + escHtml(gpsText) + '</div>';
+  if (cpsBar.querySelectorAll(".m-cp").length !== cps.length) {
+    cpsBar.innerHTML = cps.map((c, idx) =>
+      '<button class="m-cp" type="button" data-i="' + idx + '">' + escHtml(c.id) + '</button>'
+    ).join("");
+  }
+  cpsBar.querySelectorAll(".m-cp").forEach((b, idx) => {
+    b.classList.toggle("active", idx === i);
+  });
+  const activeBtn = cpsBar.querySelector(".m-cp.active");
+  if (activeBtn) {
+    const l = activeBtn.offsetLeft, r = l + activeBtn.offsetWidth;
+    if (l < cpsBar.scrollLeft) cpsBar.scrollLeft = l - 8;
+    else if (r > cpsBar.scrollLeft + cpsBar.clientWidth) cpsBar.scrollLeft = r - cpsBar.clientWidth + 8;
+  }
+}
+
+function dplusBetween(a, b) {
+  const ks = DATA.profile.km, es = DATA.profile.ele;
+  let sum = 0;
+  for (let i = 1; i < ks.length; i++) {
+    const x0 = Math.max(a, ks[i - 1]), x1 = Math.min(b, ks[i]);
+    if (x1 <= x0) continue;
+    const frac = (x1 - x0) / ((ks[i] - ks[i - 1]) || 1);
+    const d = (es[i] - es[i - 1]) * frac;
+    if (d > 3) sum += d;
+  }
+  return Math.round(sum);
+}
+function dminusBetween(a, b) {
+  const ks = DATA.profile.km, es = DATA.profile.ele;
+  let sum = 0;
+  for (let i = 1; i < ks.length; i++) {
+    const x0 = Math.max(a, ks[i - 1]), x1 = Math.min(b, ks[i]);
+    if (x1 <= x0) continue;
+    const frac = (x1 - x0) / ((ks[i] - ks[i - 1]) || 1);
+    const d = (es[i] - es[i - 1]) * frac;
+    if (d < -3) sum += -d;
+  }
+  return Math.round(sum);
+}
+
+function baseHAt(km) {
+  const ks = DATA.profile.km, hs = DATA.profile.baseH;
+  if (!ks.length) return 0;
+  if (km <= ks[0]) return hs[0];
+  if (km >= ks[ks.length - 1]) return hs[hs.length - 1];
+  let lo = 0, hi = ks.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (ks[mid] <= km) lo = mid; else hi = mid; }
+  const t = (km - ks[lo]) / ((ks[hi] - ks[lo]) || 1);
+  return hs[lo] + (hs[hi] - hs[lo]) * t;
+}
+function officialRemaining(i, curKm, gpsUsable) {
+  const cps = DATA.cps;
+  const cp = cps[i];
+  const segStart = i > 0 ? cps[i - 1].km : 0;
+  let up = 0, dn = 0;
+  if (gpsUsable) {
+    up += Math.max(0, (cp.dplus || 0) - dplusBetween(segStart, curKm));
+    dn += Math.max(0, (cp.dminus || 0) - dminusBetween(segStart, curKm));
+  } else {
+    up += (cp.dplus || 0);
+    dn += (cp.dminus || 0);
+  }
+  for (let j = i + 1; j < cps.length; j++) {
+    up += cps[j].dplus || 0;
+    dn += cps[j].dminus || 0;
+  }
+  return { up: Math.round(up), dn: Math.round(dn) };
+}
+
+function movingScale() {
+  const totalAid = currentStops().reduce((a, b) => a + (Number(b) || 0), 0);
+  const movingTarget = Math.max(30, getTargetHours() * 60 - totalAid);
+  const baseTotal = DATA.profile.baseH[DATA.profile.baseH.length - 1] || 1;
+  return movingTarget / (baseTotal * 60);
+}
+
+function renderPlanCards(plan, startMin) {
+  const box = document.getElementById("mPlanCards");
+  if (!box) return;
+  SCROLL_LOCK = true;
+  if (!window.matchMedia("(max-width: 640px)").matches) { box.innerHTML = ""; SCROLL_LOCK = false; return; }
+  const stops = currentStops();
+  const gpsKm = (GPS && !GPS.offRoute) ? GPS.km : null;
+  box.innerHTML = plan.rows.map((r, i) => {
+    const cp = r.cp, seg = r.seg;
+    const segStart = i > 0 ? plan.rows[i - 1].cp.km : 0;
+    let markerRatio = null;
+    if (gpsKm != null && gpsKm >= segStart && gpsKm <= cp.km) {
+      markerRatio = (gpsKm - segStart) / ((cp.km - segStart) || 1);
+    }
+    const prevDep = i > 0 ? plan.rows[i - 1].departure : startMin;
+    const diff = cp.diff ? "★".repeat(cp.diff) + "☆".repeat(5 - cp.diff) : "";
+    return '<div class="m-plan-card">' +
+      '<div class="ph"><span>' + escHtml(cp.id) + ' · ' + escHtml(cp.name) + '</span><span>' + diff + '</span></div>' +
+      '<div class="nums">' + cp.km.toFixed(1) + ' km ｜ 段 ' + seg.lengthKm.toFixed(1) + ' km ｜ ↑' + Math.round(cp.dplus || 0) + ' ｜ ↓' + Math.round(cp.dminus || 0) + '</div>' +
+      '<div class="arr">预计到达 <b>' + minToClock(r.arrival) + '</b> ｜ 预计离开 <b>' + minToClock(r.departure) + '</b> ｜ 耗时 ' + durLabel(r.arrival - prevDep) + '</div>' +
+      barHtml(cp.surfaceRuns) +
+      legendHtml(cp.surfaceRuns) +
+      '<div style="margin:6px 0">' + sparkHtml(cp.ele, true, markerRatio) + '</div>' +
+      (cp.note ? '<div class="cmt">' + escHtml(cp.note) + '</div>' : '') +
+      '<div class="edit">配速 <input class="m-pace numinput" type="text" inputmode="decimal" data-i="' + i + '" value="' + (Number(PACE_ARR[i]) || 0).toFixed(1) + '"> 分/km ｜ 停留 <input class="m-stop numinput" type="text" inputmode="numeric" data-i="' + i + '" value="' + (Number(stops[i]) || 0) + '">分</div>' +
+    '</div>';
+  }).join("");
+  // 重建后保持当前分段卡片在视野内，并避免 scroll 事件把选中改回 CP1
+  const curCard = box.querySelectorAll(".m-plan-card")[M_SEL];
+  if (curCard) {
+    box.scrollLeft = curCard.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft;
+  }
+  setTimeout(() => { SCROLL_LOCK = false; }, 120);
+}
+
+function render() {
+  const startMin = hhmmToMin($("#start").value) ?? DATA.startMin;
+  const stops = currentStops();
+  const plan = computePlan(startMin, stops, PACE_ARR);
+  const elapsedMin = plan.finish - startMin;
+
+  $("#c-finish").textContent = minToClock(plan.finish) + (daysLater(plan.finish) > 0 ? "⁺¹" : "");
+  $("#c-move").textContent = elapsedLabel(plan.movingTotal);
+  $("#c-aid").textContent = elapsedLabel(plan.totalAid);
+  if (DATA.cutoffHours) {
+    const bufferMin = DATA.cutoffHours * 60 - elapsedMin;
+    $("#c-buffer").textContent = bufferMin >= 0 ? elapsedLabel(bufferMin) : "超关门 " + elapsedLabel(-bufferMin);
+    $("#c-buffer").style.color = bufferMin >= 0 ? "" : "#b91c1c";
+  }
+
+  const tbody = $("#plan-rows");
+  tbody.innerHTML = plan.rows.map((r, i) => {
+    const cp = r.cp;
+    const dayMark = daysLater(r.arrival) > 0 ? "⁺¹" : "";
+    const dpm = (cp.dplus ? "+" + Math.round(cp.dplus) : "0") + "／" + (cp.dminus ? "−" + Math.round(cp.dminus) : "0");
+    const prevDep = i > 0 ? plan.rows[i - 1].departure : startMin;
+    const legMin = r.arrival - prevDep;
+    return '<tr class="' + (r.night ? "night" : "") + '">' +
+      '<td data-label="CP">' + escHtml(cp.id) + '</td>' +
+      '<td data-label="地点">' + escHtml(cp.name) + '</td>' +
+      '<td class="num" data-label="累计 km">' + cp.km.toFixed(1) + '</td>' +
+      '<td class="num" data-label="分段 km">' + r.seg.lengthKm.toFixed(1) + '</td>' +
+      '<td class="num" data-label="D+／D−">' + dpm + '</td>' +
+      '<td class="num" data-label="难度">' + starsHtml(cp.diff) + '</td>' +
+      '<td data-label="路况">' + barHtml(cp.surfaceRuns) + '</td>' +
+      '<td data-label="高程">' + sparkHtml(cp.ele) + '</td>' +
+      '<td data-label="备注">' + escHtml(cp.features) + '</td>' +
+      '<td class="num" data-label="到达">' + minToClock(r.arrival) + dayMark + '</td>' +
+      '<td class="num" data-label="耗时">' + durLabel(legMin) + '</td>' +
+      '<td class="num" data-label="配速">' + '<input class="pace numinput" type="text" inputmode="decimal" data-i="' + i + '" value="' + (Number(PACE_ARR[i]) || 0).toFixed(1) + '"> 分/km</td>' +
+      '<td class="num" data-label="停留">' + '<input class="stop numinput" type="text" inputmode="numeric" data-i="' + i + '" value="' + (Number(stops[i]) || 0) + '">分</td>' +
+      '<td class="num" data-label="离开">' + minToClock(r.departure) + (daysLater(r.departure) > 0 ? "⁺¹" : "") + '</td></tr>';
+  }).join("");
+
+  renderChart(plan, startMin, stops);
+  LAST_PLAN = plan;
+  LAST_START_MIN = startMin;
+  mRender();
+  renderPlanCards(plan, startMin);
+  updateMapMarkers(plan);
+  save(startMin, plan.finish - startMin > 0 ? (plan.finish - startMin) / 60 : 0, stops);
+  $("#status").textContent = "已按输入重算（数据 " + DATA.builtAt + " 生成）";
+}
+
+function dminusBetween(a, b) {
+  const ks = DATA.profile.km, es = DATA.profile.ele;
+  let sum = 0;
+  for (let i = 1; i < ks.length; i++) {
+    const x0 = Math.max(a, ks[i - 1]), x1 = Math.min(b, ks[i]);
+    if (x1 <= x0) continue;
+    const frac = (x1 - x0) / ((ks[i] - ks[i - 1]) || 1);
+    const d = (es[i] - es[i - 1]) * frac;
+    if (d < -3) sum += -d;
+  }
+  return Math.round(sum);
+}
+
+function baseHAt(km) {
+  const ks = DATA.profile.km, bs = DATA.profile.baseH;
+  if (km <= ks[0]) return 0;
+  if (km >= ks[ks.length - 1]) return bs[bs.length - 1];
+  let lo = 0, hi = ks.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (ks[mid] < km) lo = mid + 1; else hi = mid;
+  }
+  const span = ks[lo] - ks[lo - 1];
+  const t = span > 0 ? (km - ks[lo - 1]) / span : 0;
+  return bs[lo - 1] + (bs[lo] - bs[lo - 1]) * t;
+}
+
+
+function renderChart(plan, startMin, stops) {
+  // 宽度跟随容器（大屏拉满），但内部字号固定，不随画布缩放放大
+  const chartEl = document.getElementById("chart");
+  const isMobileChart = window.matchMedia("(max-width: 640px)").matches;
+  // 手机用较窄 viewBox + 更高的图，避免整条剖面被压成一条扁线
+  const W = isMobileChart ? 720 : Math.max(960, Math.min(1500, Math.round((chartEl ? chartEl.clientWidth : 1400) - 12)));
+  const H = isMobileChart ? 380 : Math.round(Math.min(480, Math.max(340, W * 0.32)));
+  const L = isMobileChart ? 52 : 70, R = isMobileChart ? 56 : 90, T = isMobileChart ? 66 : 80, B = isMobileChart ? 54 : 62;
+  const profKm = DATA.profile.km, profEle = DATA.profile.ele;
+  const totalKm = profKm[profKm.length - 1] || 1;
+  const totalMin = Math.max(1, plan.finish - startMin);
+  const Xt = (t) => L + (t / totalMin) * (W - L - R);
+  let X = (km) => L; // 时间轴：tArr 定义后绑定为 km → 计划时刻 → x
+  const maxEle = Math.max.apply(null, profEle.concat([10]));
+  const minEle = Math.min.apply(null, profEle);
+  const yMin = Math.max(0, minEle - 20);
+  const yMax = maxEle + 20;
+  const Y = (e) => H - B - ((e - yMin) / (yMax - yMin)) * (H - T - B);
+  let svg = '<svg class="profile" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="高程剖面（横轴=时刻，含日夜）">';
+
+  // CP 时间锚点：用于「在某个位置是什么时候」与日夜判断
+  const anchors = plan.rows.map((r) => ({
+    km: r.cp.km,
+    tArr: r.arrival - startMin,
+    tDep: r.departure - startMin,
+  }));
+  function tArrAtKm(km) {
+    let i = 0;
+    while (i < anchors.length && anchors[i].km < km - 1e-9) i++;
+    const next = anchors[Math.min(i, anchors.length - 1)];
+    if (!next) return 0;
+    const prev = i === 0 ? { km: 0, tDep: 0 } : anchors[i - 1];
+    const b0 = baseHAt(prev.km), b1 = baseHAt(next.km);
+    const f = b1 > b0 ? (baseHAt(km) - b0) / (b1 - b0) : 0;
+    return prev.tDep + f * (next.tArr - prev.tDep);
+  }
+  const tArr = profKm.map((km) => tArrAtKm(km));
+  X = (km) => Xt(tArrAtKm(km));
+  const kmAtAbs = (tAbs) => {
+    for (let i = 1; i < profKm.length; i++) {
+      if ((tArr[i - 1] - tAbs) * (tArr[i] - tAbs) <= 0 && tArr[i] !== tArr[i - 1]) {
+        const f = (tAbs - tArr[i - 1]) / (tArr[i] - tArr[i - 1]);
+        return profKm[i - 1] + f * (profKm[i] - profKm[i - 1]);
+      }
+    }
+    return null;
+  };
+
+  // 夜间灰底（按公里位置着色：该位置在夜里通过）
+  let shadeStart = null;
+  for (let i = 0; i < profKm.length; i++) {
+    const isNight = nightAt(startMin + tArr[i]);
+    if (isNight && shadeStart === null) shadeStart = profKm[i];
+    if (!isNight && shadeStart !== null) {
+      const x0 = Xt(tArrAtKm(shadeStart)), x1 = Xt(tArr[i]);
+      svg += '<rect x="' + x0.toFixed(1) + '" y="' + T + '" width="' + Math.max(0, x1 - x0).toFixed(1) +
+        '" height="' + (H - T - B) + '" fill="#e9ecf3"/>';
+      shadeStart = null;
+    }
+  }
+  if (shadeStart !== null) {
+    const x0 = Xt(tArrAtKm(shadeStart)), x1 = Xt(totalMin);
+    svg += '<rect x="' + x0.toFixed(1) + '" y="' + T + '" width="' + Math.max(0, x1 - x0).toFixed(1) +
+      '" height="' + (H - T - B) + '" fill="#e9ecf3"/>';
+  }
+
+  // 海拔网格
+  for (let e = 0; e <= maxEle; e += 200) {
+    const y = Y(e).toFixed(1);
+    svg += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" stroke="#f1f4f9"/>';
+    svg += '<text x="' + (L - 6) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="11.5" fill="#64748b">' + e + '</text>';
+  }
+
+  // 日落/日出竖线（换算成公里位置）
+  const absStart = startMin, absEnd = startMin + (plan.finish - startMin);
+  for (let d = Math.floor(absStart / 1440); d <= Math.floor(absEnd / 1440); d++) {
+    [["日落", d * 1440 + DATA.sunsetMin], ["日出", d * 1440 + DATA.sunriseMin]].forEach(([label, absT]) => {
+      if (absT <= absStart || absT >= absEnd) return;
+      const x = Xt(absT - startMin).toFixed(1);
+      svg += '<line x1="' + x + '" y1="' + T + '" x2="' + x + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-dasharray="4 3"/>';
+      svg += '<text x="' + (Number(x) + 3) + '" y="' + (H - B - 4) + '" font-size="11" fill="#64748b">' + label + " " + minToClock(absT % 1440) + '</text>';
+    });
+  }
+
+  // 高程曲线（横轴=距离；CP 停留不进入曲线，因此不会拉长/压平地形）
+  const pts = profKm.map((km, i) => Xt(tArr[i]).toFixed(1) + "," + Y(profEle[i]).toFixed(1)).join(" ");
+  svg += '<polyline fill="none" stroke="#1f4e79" stroke-width="1.8" points="' + pts + '"/>';
+
+  // CP 竖线 + 到达时刻（名称/时间仍显示，位置按公里）
+  plan.rows.forEach((r, i) => {
+    const x = Number(Xt(r.arrival - startMin).toFixed(1));
+    const color = r.night ? "#7c3aed" : "#b06a6a";
+    svg += '<line x1="' + x + '" y1="' + T + '" x2="' + x + '" y2="' + (H - B) + '" stroke="' + color + '" stroke-width="1"/>';
+    // 三行标签：CP 编号 / 简称 / 到达时刻，避免挤成一行
+    const name = r.cp.short || r.cp.name || "";
+    const time = minToClock(r.arrival) + (daysLater(r.arrival) > 0 ? "⁺¹" : "");
+    const lines = [r.cp.id, name, time].filter((v, idx) => v && !(idx === 2 && name === ""));
+    const lineH = 11.5;
+    const baseY = T - 9;
+    lines.forEach((line, li) => {
+      const y = baseY - (lines.length - 1 - li) * lineH;
+      const weight = li === 0 ? "700" : "500";
+      const size = li === 0 ? "10" : "9.5";
+      svg += '<text x="' + x + '" y="' + y.toFixed(1) + '" text-anchor="middle" font-size="' + size +
+        '" font-weight="' + weight + '" fill="' + color + '" stroke="#fff" stroke-width="2.2" paint-order="stroke">' +
+        escHtml(line) + '</text>';
+    });
+  });
+
+  // 路况带（按公里）
+  if (DATA.surface && DATA.surface.runs && DATA.surface.runs.length) {
+    const by0 = H - B + 9, bh = 9;
+    DATA.surface.runs.forEach((run) => {
+      const x0 = Xt(tArrAtKm(run.start_km)), x1 = Xt(tArrAtKm(run.end_km));
+      if (x1 - x0 < 0.6) return;
+      const meta = (DATA.surface.categories || {})[run.category] || {};
+      svg += '<rect x="' + x0.toFixed(1) + '" y="' + by0 + '" width="' + (x1 - x0).toFixed(1) +
+        '" height="' + bh + '" fill="' + (meta.color || "#9CA3AF") + '" opacity="0.9"/>';
+    });
+    svg += '<text x="' + L + '" y="' + (by0 - 4) + '" font-size="11" fill="#475569">路况带（官方路书）</text>';
+  }
+
+  // 时刻刻度：每 4 小时
+  const kmY = H - B + 34;
+  for (let tm = 0; tm <= totalMin; tm += 240) {
+    const x = Number(Xt(Math.min(tm, totalMin)).toFixed(1));
+    svg += '<line x1="' + x + '" y1="' + (H - B) + '" x2="' + x + '" y2="' + (H - B + 4) + '" stroke="#94a3b8"/>';
+    svg += '<text x="' + x + '" y="' + kmY + '" text-anchor="middle" font-size="11.5" fill="#475569">' +
+      minToClock((startMin + tm) % 1440) + '</text>';
+  }
+  svg += '<text x="' + (W - R + 6) + '" y="' + kmY + '" text-anchor="start" font-size="11" fill="#64748b">时刻</text>';
+  svg += '<text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end" font-size="11.5" fill="#64748b">' +
+    "横轴＝时刻 ｜ 阴影＝夜间 ｜ 竖线＝CP 到达（紫＝夜）" + '</text>';
+
+  // GPS 当前位置（随定位更新）
+  const gpsKm0 = (typeof GPS !== "undefined" && GPS && !GPS.offRoute) ? GPS.km : null;
+  const gx0 = gpsKm0 != null ? X(gpsKm0) : 0;
+  const gy0 = gpsKm0 != null ? Y(eleAtKm(gpsKm0)) : 0;
+  svg += '<line id="gpsLine" x1="' + gx0 + '" y1="' + T + '" x2="' + gx0 + '" y2="' + (H - B) + '" stroke="#EA580C" stroke-width="1.6" stroke-dasharray="4 3" visibility="' + (gpsKm0 != null ? "visible" : "hidden") + '"/>';
+  svg += '<circle id="gpsDot" cx="' + gx0 + '" cy="' + gy0 + '" r="5" fill="#EA580C" stroke="#fff" stroke-width="1.8" visibility="' + (gpsKm0 != null ? "visible" : "hidden") + '"/>';
+  svg += '<text id="gpsLabel" x="' + gx0 + '" y="' + (gy0 - 9) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C2410C" stroke="#fff" stroke-width="3" paint-order="stroke" visibility="' + (gpsKm0 != null ? "visible" : "hidden") + '">' + (gpsKm0 != null ? "现在 " + gpsKm0.toFixed(1) + " km" : "") + '</text>';
+  // 联动光标
+  svg += '<line id="cxLine" x1="0" y1="' + T + '" x2="0" y2="' + (H - B) + '" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 3" visibility="hidden"/>';
+  svg += '<circle id="cxDot" r="4.5" fill="#F59E0B" stroke="#fff" stroke-width="1.5" visibility="hidden"/>';
+  svg += '<text id="cxText" font-size="12" fill="#92400E" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" visibility="hidden"></text>';
+  svg += '</svg>';
+  $("#chart").innerHTML = svg;
+
+  PLAN_CTX.ok = true;
+  PLAN_CTX.plan = plan;
+  PLAN_CTX.stops = stops;
+  PLAN_CTX.startMin = startMin;
+  PLAN_CTX.totalMin = plan.finish - startMin;
+  PLAN_CTX.W = W; PLAN_CTX.H = H; PLAN_CTX.L = L; PLAN_CTX.R = R; PLAN_CTX.T = T; PLAN_CTX.B = B;
+  PLAN_CTX.X = X; PLAN_CTX.Y = Y; PLAN_CTX.totalKm = totalKm;
+  PLAN_CTX.tArrAtKm = tArrAtKm;
+
+  const svgEl = document.querySelector("#chart svg");
+  if (svgEl) {
+    svgEl.addEventListener("mousemove", (ev) => {
+      const rect = svgEl.getBoundingClientRect();
+      const vx = ((ev.clientX - rect.left) / rect.width) * W;
+      const km = ((vx - L) / (W - L - R)) * totalKm;
+      if (km >= 0 && km <= totalKm) updateCursor(Math.max(0, Math.min(totalKm, km)));
+    });
+    svgEl.addEventListener("mouseleave", hideCursor);
+  }
+}
+
+function updateChartGps() {
+  if (!PLAN_CTX.ok) return;
+  const line = document.getElementById("gpsLine");
+  const dot = document.getElementById("gpsDot");
+  const label = document.getElementById("gpsLabel");
+  if (!line || !dot || !label) return;
+  const g = (typeof GPS !== "undefined" && GPS && !GPS.offRoute) ? GPS.km : null;
+  if (g == null) {
+    line.setAttribute("visibility", "hidden");
+    dot.setAttribute("visibility", "hidden");
+    label.setAttribute("visibility", "hidden");
+    return;
+  }
+  const x = PLAN_CTX.X(g), y = PLAN_CTX.Y(eleAtKm(g));
+  line.setAttribute("x1", x); line.setAttribute("x2", x);
+  line.setAttribute("visibility", "visible");
+  dot.setAttribute("cx", x); dot.setAttribute("cy", y);
+  dot.setAttribute("visibility", "visible");
+  label.setAttribute("x", x); label.setAttribute("y", y - 9);
+  label.textContent = "现在 " + g.toFixed(1) + " km";
+  label.setAttribute("visibility", "visible");
+}
+
+let MAP = null;
+let MAP_MARKERS = [];
+let MAP_CURSOR = null;
+const PLAN_CTX = { ok: false };
+
+function trackPtAtKm(km) {
+  const t = DATA.track;
+  if (!t || !t.length) return null;
+  if (km <= t[0][2]) return [t[0][0], t[0][1]];
+  if (km >= t[t.length - 1][2]) return [t[t.length - 1][0], t[t.length - 1][1]];
+  let lo = 0, hi = t.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (t[mid][2] < km) lo = mid + 1; else hi = mid;
+  }
+  const a = t[lo - 1], b = t[lo];
+  const span = b[2] - a[2];
+  const f = span > 0 ? (km - a[2]) / span : 0;
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+}
+
+function eleAtKm(km) {
+  const ks = DATA.profile.km, es = DATA.profile.ele;
+  if (km <= ks[0]) return es[0];
+  if (km >= ks[ks.length - 1]) return es[es.length - 1];
+  let lo = 0, hi = ks.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (ks[mid] < km) lo = mid + 1; else hi = mid;
+  }
+  const span = ks[lo] - ks[lo - 1];
+  const f = span > 0 ? (km - ks[lo - 1]) / span : 0;
+  return es[lo - 1] + (es[lo] - es[lo - 1]) * f;
+}
+
+
+function updateCursor(km) {
+  if (!PLAN_CTX.ok || km === null || km === undefined) return;
+  const c = PLAN_CTX;
+  const t = c.tArrAtKm ? c.tArrAtKm(km) : 0;
+  const x = c.X(km);
+  const e = eleAtKm(km);
+  const y = c.Y(e);
+  const line = document.getElementById("cxLine");
+  const dot = document.getElementById("cxDot");
+  const label = document.getElementById("cxText");
+  if (line) { line.setAttribute("x1", x); line.setAttribute("x2", x); line.setAttribute("visibility", "visible"); }
+  if (dot) { dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("visibility", "visible"); }
+  if (label) {
+    const text = minToClock(c.startMin + t) + " · " + km.toFixed(1) + " km · " + Math.round(e) + " m";
+    const tx = Math.min(Math.max(x, c.L + 72), c.W - c.R - 72);
+    label.setAttribute("x", tx);
+    // 放在图中段，避开顶部 CP 标签与底部刻度
+    label.setAttribute("y", (c.T + (c.H - c.T - c.B) * 0.42).toFixed(1));
+    label.textContent = text;
+    label.setAttribute("visibility", "visible");
+  }
+  if (MAP_CURSOR) {
+    const p = trackPtAtKm(km);
+    MAP_CURSOR.setLatLng(p);
+    MAP_CURSOR.setStyle({ opacity: 1, fillOpacity: 0.95 });
+  }
+}
+
+function hideCursor() {
+  ["cxLine", "cxDot", "cxText"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute("visibility", "hidden");
+  });
+  if (MAP_CURSOR) MAP_CURSOR.setStyle({ opacity: 0, fillOpacity: 0 });
+}
+
+function initMap() {
+  const box = document.getElementById("map");
+  if (!box) return;
+  if (typeof L === "undefined") {
+    box.innerHTML = '<div style="padding:18px;color:#64748b">地图库未载入（vendor/leaflet 缺失）</div>';
+    return;
+  }
+  const isMobileMap = window.matchMedia("(max-width: 640px)").matches;
+  MAP = L.map("map", { zoomControl: true, scrollWheelZoom: false, dragging: !isMobileMap, touchZoom: true });
+  L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png", {
+    maxZoom: 17,
+    attribution: "&copy; OpenStreetMap contributors",
+  }).addTo(MAP);
+
+  const track = DATA.track;
+  const base = L.polyline(track.map((p) => [p[0], p[1]]), { color: "#94a3b8", weight: 6, opacity: 0.55 }).addTo(MAP);
+  if (DATA.surface && DATA.surface.runs && DATA.surface.categories) {
+    DATA.surface.runs.forEach((run) => {
+      const meta = DATA.surface.categories[run.category] || {};
+      const color = meta.color || "#94a3b8";
+      const pts = [trackPtAtKm(run.start_km)];
+      for (const p of track) {
+        if (p[2] > run.start_km + 1e-6 && p[2] < run.end_km - 1e-6) pts.push([p[0], p[1]]);
+      }
+      pts.push(trackPtAtKm(run.end_km));
+      if (pts.length >= 2) L.polyline(pts, { color: color, weight: 5, opacity: 0.95 }).addTo(MAP);
+    });
+  }
+  L.circleMarker([DATA.start.lat, DATA.start.lon], { radius: 7, color: "#fff", weight: 2, fillColor: "#15803D", fillOpacity: 1 })
+    .bindTooltip("起点", { permanent: true, direction: "left", offset: [-8, 0], className: "cp-map-label" }).addTo(MAP);
+  L.circleMarker([DATA.finish.lat, DATA.finish.lon], { radius: 7, color: "#fff", weight: 2, fillColor: "#B91C1C", fillOpacity: 1 })
+    .bindTooltip("终点", { permanent: true, direction: "right", offset: [8, 0], className: "cp-map-label" }).addTo(MAP);
+  DATA.cps.forEach((cp) => {
+    MAP_MARKERS.push(
+      L.circleMarker([0, 0], { radius: 6, color: "#fff", weight: 2, fillColor: "#1D4ED8", fillOpacity: 1 })
+        .bindTooltip(cp.id, { permanent: true, direction: "right", offset: [8, 0], className: "cp-map-label" })
+        .addTo(MAP)
+    );
+  });
+  MAP_CURSOR = L.circleMarker([0, 0], { radius: 8, color: "#fff", weight: 2, fillColor: "#F59E0B", fillOpacity: 0, opacity: 0 }).addTo(MAP);
+  MAP.fitBounds(base.getBounds(), { padding: [24, 24] });
+  const resetBtn = document.getElementById("mapReset");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      MAP.fitBounds(base.getBounds(), { padding: [24, 24] });
+    });
+  }
+  LOC_MARKER = L.circleMarker([0, 0], { radius: 7, color: "#fff", weight: 2, fillColor: "#EA580C", fillOpacity: 1 }).addTo(MAP);
+  LOC_MARKER.setStyle({ opacity: 0, fillOpacity: 0 });
+  const locateBtn = document.getElementById("mapLocate");
+  if (locateBtn) locateBtn.addEventListener("click", () => { USER_PICKED = false; locateMe(); });
+
+  // 滚轮缩放：Ctrl/⌘ + 滚轮直接缩放；或先点一下地图，鼠标移出后恢复页面滚动
+  const mapBox = document.getElementById("map");
+  mapBox.addEventListener("wheel", (ev) => {
+    if (!(ev.ctrlKey || ev.metaKey)) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    MAP.setZoom(MAP.getZoom() + (ev.deltaY > 0 ? -1 : 1));
+  }, { passive: false });
+  MAP.on("click", () => MAP.scrollWheelZoom.enable());
+  mapBox.addEventListener("mouseleave", () => MAP.scrollWheelZoom.disable());
+
+  MAP.on("mousemove", (ev) => {
+    if (!PLAN_CTX.ok) return;
+    let best = Infinity, bestKm = null;
+    DATA.track.forEach((p) => {
+      const d = (p[0] - ev.latlng.lat) * (p[0] - ev.latlng.lat) + (p[1] - ev.latlng.lng) * (p[1] - ev.latlng.lng);
+      if (d < best) { best = d; bestKm = p[2]; }
+    });
+    if (bestKm !== null && best < 0.004 * 0.004) updateCursor(bestKm);
+    else hideCursor();
+  });
+  MAP.on("mouseout", hideCursor);
+}
+
+function updateMapMarkers(plan) {
+  if (!MAP) return;
+  plan.rows.forEach((r, i) => {
+    const m = MAP_MARKERS[i];
+    if (!m) return;
+    m.setLatLng([r.cp.lat, r.cp.lon]);
+    m.setStyle({ fillColor: r.night ? "#7C3AED" : "#1D4ED8" });
+    const diff = r.cp.diff ? "★".repeat(r.cp.diff) + "☆".repeat(5 - r.cp.diff) : "";
+    m.bindPopup(
+      "<b>" + r.cp.id + (r.cp.short ? " " + r.cp.short : "") + "</b><br>" +
+      r.cp.name + "<br>" +
+      r.cp.km.toFixed(1) + " km ｜ 到达 " + minToClock(r.arrival) + " ｜ 离开 " + minToClock(r.departure) +
+      (diff ? "<br>难度 " + diff : "")
+    );
+  });
+}
+
+function getTargetHours() {
+  const h = Number(($("#targetH") || {}).value) || 0;
+  const m = Number(($("#targetM") || {}).value) || 0;
+  return Math.min(48, Math.max(0.5, h + m / 60)) || DATA.targetHours;
+}
+function setTargetHours(v) {
+  const total = Math.round(v * 60);
+  if ($("#targetH")) $("#targetH").value = Math.floor(total / 60);
+  if ($("#targetM")) $("#targetM").value = total % 60;
+}
+
+const KEY = "race-plan:" + DATA.id;
+function save(startMin, target, stops) {
+  try {
+    const next = JSON.stringify({ startMin, target, stops, paces: PACE_ARR });
+    const cur = localStorage.getItem(KEY);
+    if (cur && cur !== next) localStorage.setItem(KEY + ":undo", cur);
+    localStorage.setItem(KEY, next);
+  } catch (e) {}
+}
+function undoOnce() {
+  try {
+    const prev = localStorage.getItem(KEY + ":undo");
+    if (!prev) return false;
+    localStorage.setItem(KEY, prev);
+    localStorage.removeItem(KEY + ":undo");
+    return true;
+  } catch (e) { return false; }
+}
+function restore() {
+  try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; }
+}
+
+function init() {
+  const saved = restore();
+  $("#start").value = minToClock(saved ? saved.startMin : DATA.startMin);
+  setTargetHours(saved ? saved.target : DATA.targetHours);
+  STOPS_DEFAULT = saved ? saved.stops : DATA.cps.map((c) => c.aid);
+  PACE_ARR = saved && saved.paces && saved.paces.length === DATA.cps.length
+    ? saved.paces.slice()
+    : (DATA.realPaces && DATA.realPaces.length === DATA.cps.length
+        ? DATA.realPaces.slice()
+        : modelPaces(saved ? saved.target : DATA.targetHours, STOPS_DEFAULT));
+  render();
+  $("#start").addEventListener("change", render);
+  // 数字输入框：聚焦时全选；首次输入直接覆盖旧值
+  // 数字输入框：点中全选；首次输入直接覆盖；只允许数字和一个小数点
+  document.addEventListener("focusin", (e) => {
+    const t = e.target;
+    if (t && t.matches && t.matches("input.numinput")) {
+      t.dataset.fresh = "1";
+      setTimeout(() => {
+        try { t.focus(); t.setSelectionRange(0, t.value.length); } catch (err) {}
+      }, 0);
+    }
+  });
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (t && t.matches && t.matches("input.numinput")) {
+      setTimeout(() => { try { t.setSelectionRange(0, t.value.length); } catch (err) {} }, 0);
+    }
+  });
+  document.addEventListener("beforeinput", (e) => {
+    const t = e.target;
+    if (t && t.matches && t.matches("input.numinput") && t.dataset.fresh === "1" &&
+        e.inputType && e.inputType.indexOf("insert") === 0) {
+      t.value = "";
+      t.dataset.fresh = "0";
+    }
+  });
+  document.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t && t.matches && t.matches("input.numinput")) {
+      const fixed = t.value.replace(/[^0-9.]/g, "").split(".").slice(0, 2).join(".");
+      if (fixed !== t.value) t.value = fixed;
+    }
+  });
+  document.addEventListener("focusout", (e) => {
+    if (e.target && e.target.dataset) e.target.dataset.fresh = "0";
+  });
+  function onTargetChange() {
+    // 改目标用时：按当前配速比例缩放，命中新目标
+    const targetHours = getTargetHours();
+    const stops = currentStops();
+    const aidMin = stops.reduce((a, b) => a + (Number(b) || 0), 0);
+    const movingNow = PACE_ARR.reduce((a, p, i) => a + (Number(p) || 0) * DATA.segments[i].lengthKm, 0);
+    const movingWant = Math.max(30, targetHours * 60 - aidMin);
+    const factor = movingNow > 0 ? movingWant / movingNow : 1;
+    PACE_ARR = PACE_ARR.map((p) => Math.max(2, (Number(p) || 0) * factor));
+    render();
+  }
+  ["targetH", "targetM"].forEach((id) => {
+    const el = $("#" + id);
+    if (el) el.addEventListener("change", onTargetChange);
+  });
+  initMap();
+  render();
+  const planCards = document.getElementById("mPlanCards");
+  if (planCards) planCards.addEventListener("change", (e) => {
+    const t = e.target;
+    if (!t) return;
+    const i = Number(t.getAttribute("data-i"));
+    if (t.classList.contains("m-stop")) {
+      const el = document.querySelector('input.stop[data-i="' + i + '"]');
+      if (el) { el.value = t.value; render(); }
+    } else if (t.classList.contains("m-pace")) {
+      const v = Number(t.value);
+      if (Number.isFinite(v) && v > 0) { PACE_ARR[i] = v; render(); }
+    }
+  });
+  const cpsBar = document.getElementById("mCps");
+  if (cpsBar) cpsBar.addEventListener("click", (e) => {
+    const b = e.target.closest(".m-cp");
+    if (!b) return;
+    M_SEL = Number(b.getAttribute("data-i")) || 0;
+    USER_PICKED = true;
+    SCROLL_LOCK = true;
+    mRender();
+    const planBox = document.getElementById("mPlanCards");
+    if (planBox) {
+      const card = planBox.querySelectorAll(".m-plan-card")[M_SEL];
+      if (card) {
+        const left = card.getBoundingClientRect().left - planBox.getBoundingClientRect().left + planBox.scrollLeft;
+        planBox.scrollTo({ left, behavior: "smooth" });
+        setTimeout(() => { SCROLL_LOCK = false; }, 500);
+      }
+    }
+  });
+  const planBox = document.getElementById("mPlanCards");
+  if (planBox) {
+    let raf = null;
+    planBox.addEventListener("scroll", () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        if (SCROLL_LOCK) return;
+        const cards = planBox.querySelectorAll(".m-plan-card");
+        if (!cards.length) return;
+        const center = planBox.getBoundingClientRect().left + planBox.clientWidth / 2;
+        let idx = 0, bestD = Infinity;
+        cards.forEach((c, i) => {
+          const r = c.getBoundingClientRect();
+          const d = Math.abs((r.left + r.width / 2) - center);
+          if (d < bestD) { bestD = d; idx = i; }
+        });
+        if (idx !== M_SEL) { M_SEL = idx; mRender(); }
+      });
+    });
+  }
+  if (!window.matchMedia("(max-width: 640px)").matches) {
+    document.querySelectorAll("details.m-collapse").forEach((d) => { d.open = true; });
+  }
+  setInterval(() => { if (LAST_PLAN) mRender(); }, 30000);
+  // 打开页面自动尝试定位；未授权/失败不影响计划信息
+  setTimeout(() => { if (!GPS) locateMe(); }, 900);
+  $("#plan-rows").addEventListener("change", (e) => {
+    if (!e.target) return;
+    if (e.target.classList.contains("stop")) { render(); return; }
+    if (e.target.classList.contains("pace")) {
+      const i = Number(e.target.getAttribute("data-i"));
+      const v = Number(e.target.value);
+      if (Number.isFinite(v) && v > 0) { PACE_ARR[i] = v; render(); }
+      return;
+    }
+  });
+  document.querySelectorAll(".pre-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tab = btn.getAttribute("data-tab");
+      document.querySelectorAll(".pre-tab").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".pre-pane").forEach((pane) => {
+        pane.hidden = pane.getAttribute("data-pane") !== tab;
+      });
+    });
+  });
+  const saveBtn = $("#saveImage");
+  if (saveBtn) saveBtn.addEventListener("click", savePlanImage);
+  const applyRealBtn = $("#applyReal");
+  if (applyRealBtn) applyRealBtn.addEventListener("click", () => {
+    if (!DATA.realPaces || !DATA.realPaces.length) return;
+    PACE_ARR = DATA.realPaces.slice();
+    STOPS_DEFAULT = DATA.cps.map((c) => c.aid);
+    setTargetHours(DATA.targetHours);
+    render();
+  });
+  const savePlanImg = $("#savePlanImg");
+  if (savePlanImg) savePlanImg.addEventListener("click", saveWholePlan);
+  const previewShare = $("#imgPreviewShare");
+  if (previewShare) previewShare.addEventListener("click", sharePlanImage);
+  const previewClose = $("#imgPreviewClose");
+  if (previewClose) previewClose.addEventListener("click", () => document.getElementById("imgPreview").classList.remove("show"));
+  $("#reset").addEventListener("click", () => {
+    // 优先回退到上一版保存的设置；没有历史时才回默认
+    if (undoOnce()) { location.reload(); return; }
+    $("#start").value = minToClock(DATA.startMin);
+    STOPS_DEFAULT = DATA.cps.map((c) => c.aid);
+    DATA.cps.forEach((c, i) => {
+      const el = document.querySelector('input.stop[data-i="' + i + '"]');
+      if (el) el.value = c.aid;
+    });
+    PACE_ARR = modelPaces(DATA.targetHours, STOPS_DEFAULT);
+    setTargetHours(DATA.targetHours);
+    render();
+  });
+}
+
+let _resizeTimer = null;
+let _lastWidth = window.innerWidth;
+window.addEventListener("resize", () => {
+  // 软键盘只改高度：不重绘，避免输入框被替换、键盘收起
+  if (window.innerWidth === _lastWidth) return;
+  _lastWidth = window.innerWidth;
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(() => { try { render(); } catch (e) {} }, 180);
+});
+
+async function saveElementAsImage(target, filename) {
+  if (!target) return;
+  if (!window.html2canvas) {
+    $("#status").textContent = "图片组件未加载（需联网），可用系统截图";
+    return;
+  }
+  $("#status").textContent = "正在生成图片…";
+  try {
+    const canvas = await html2canvas(target, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+    const a = document.createElement("a");
+    a.download = filename;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+    $("#status").textContent = "已保存图片";
+  } catch (e) {
+    $("#status").textContent = "生成失败，可用系统截图";
+  }
+}
+
+function savePlanImage() {
+  saveElementAsImage(document.querySelector(".table-scroll"), (DATA.id || "race") + "-表格.png");
+}
+
+function previewImage(dataUrl) {
+  const box = document.getElementById("imgPreview");
+  const img = document.getElementById("imgPreviewSrc");
+  if (!box || !img) return;
+  img.src = dataUrl;
+  box.classList.add("show");
+}
+
+let PLAN_IMG_FILE = null;
+
+async function saveWholePlan() {
+  if (!window.html2canvas) {
+    $("#status").textContent = "图片组件未加载（需联网），可用系统截图";
+    return;
+  }
+  $("#status").textContent = "正在生成计划图片…";
+  const cards = document.querySelectorAll("#mPlanCards .m-plan-card");
+  const wrap = document.createElement("div");
+  wrap.style.cssText = "position:absolute;left:0;top:0;width:360px;background:#fff;padding:14px;box-sizing:border-box;z-index:-1;";
+  const title = document.createElement("div");
+  title.style.cssText = "font-size:17px;font-weight:700;margin-bottom:10px;color:#0f172a;";
+  title.textContent = (DATA.name || "越野赛") + " · 完赛计划";
+  wrap.appendChild(title);
+  cards.forEach((c) => {
+    const clone = c.cloneNode(true);
+    clone.style.width = "100%";
+    clone.style.flex = "none";
+    clone.style.margin = "0 0 10px";
+    wrap.appendChild(clone);
+  });
+  document.body.appendChild(wrap);
+  try {
+    // iOS/Safari canvas 高度有限（约 4096），按高度自适应缩放，避免长图生成失败
+    const maxH = 3900;
+    const fitScale = Math.min(2, Math.max(1, maxH / (wrap.scrollHeight || 1)));
+    const canvas = await html2canvas(wrap, { scale: fitScale, backgroundColor: "#ffffff", useCORS: true });
+    const dataUrl = canvas.toDataURL("image/png");
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    PLAN_IMG_FILE = blob ? new File([blob], "conghua100-100k-plan.png", { type: "image/png" }) : null;
+    const shareBtn = document.getElementById("imgPreviewShare");
+    if (shareBtn) shareBtn.hidden = !(PLAN_IMG_FILE && navigator.canShare && navigator.canShare({ files: [PLAN_IMG_FILE] }));
+    previewImage(dataUrl);
+    $("#status").textContent = "长按图片保存到相册";
+  } catch (e) {
+    window.__saveErr = String((e && e.message) || e);
+    $("#status").textContent = "生成失败，可用系统截图";
+  } finally {
+    wrap.remove();
+  }
+}
+
+async function sharePlanImage() {
+  if (!PLAN_IMG_FILE || !navigator.share) {
+    $("#status").textContent = "当前浏览器不支持分享，长按图片保存";
+    return;
+  }
+  try {
+    await navigator.share({ files: [PLAN_IMG_FILE], title: "从化一百 100K 计划" });
+    $("#status").textContent = "已打开分享，选择「存储图像」保存到相册";
+  } catch (e) {
+    $("#status").textContent = "分享取消或不可用，可长按图片保存";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</main><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script></body></html>
